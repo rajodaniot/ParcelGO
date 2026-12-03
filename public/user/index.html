@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ParcelGo – Track your parcel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel ="stylesheet" href=" /assets/css/indexstyle.css">
+</head>
+
+<body>
+<header>
+  <a class="logo" href="#home">PARCELGO</a>
+  <nav aria-label="Main">
+    <a href="#home" aria-current="page">Home</a>
+    <a href="#track">Track</a>
+    <a href="#history">History</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="home">
+  <div class="top"><a class="signin-top" href="#signin">Sign In</a></div>
+
+  <section class="hero" id="track">
+    <h1>Track your parcel now!</h1>
+
+    <form class="search" id="form" role="search" onsubmit="return false">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="21" cy="21" r="15"/><path d="M32 32l11 11"/></svg>
+      <span class="sep" aria-hidden="true"></span>
+      <input id="tn" type="text" placeholder="Paste tracking number here...." aria-label="Tracking number" autocomplete="off">
+      <span class="sep" aria-hidden="true"></span>
+      <button type="submit" id="go">Search</button>
+    </form>
+    <p class="hint">Reminder your parcel will appear once it is registered into the system.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <a class="cta" href="#signin" id="signin">
+      <span>Sign in into your account</span>
+      <svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg>
+    </a>
+  </section>
+</main>
+
+<button class="help" id="help" aria-label="Open support chat" aria-expanded="false" aria-controls="chat">
+  <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 28v-4a17 17 0 0 1 34 0v4"/>
+    <rect x="5" y="25" width="6" height="12" rx="3" fill="currentColor"/>
+    <rect x="41" y="25" width="6" height="12" rx="3" fill="currentColor"/>
+    <rect x="13" y="17" width="26" height="20" rx="8" fill="currentColor" stroke="none"/>
+    <circle cx="21" cy="27" r="2.6" fill="#6775b4" stroke="none"/><circle cx="31" cy="27" r="2.6" fill="#6775b4" stroke="none"/>
+    <path d="M41 37c0 5-4 7-9 7" />
+    <circle cx="29" cy="44" r="2" fill="currentColor"/>
+  </svg>
+</button>
+<div class="chat" id="chat" hidden role="dialog" aria-label="Support">
+  <strong>Parcel support</strong>
+  Hi! Need help finding your parcel? Paste your tracking number above, or sign in to see your history.
+</div>
+
+<script>
+(function(){
+  var tn=document.getElementById('tn'), st=document.getElementById('status'),
+      help=document.getElementById('help'), chat=document.getElementById('chat');
+  document.getElementById('form').addEventListener('submit',function(){
+    var v=tn.value.trim();
+    if(!v){st.dataset.kind='error';st.textContent='Enter a tracking number to search.';tn.focus();return;}
+    st.dataset.kind='';
+    st.textContent='No parcel found for '+v+' yet. It will appear once it is registered into the system.';
+  });
+  help.addEventListener('click',function(){
+    var open=chat.hidden;
+    chat.hidden=!open;
+    help.setAttribute('aria-expanded',String(open));
+  });
+})();
+</script>
+</body>
+</html>
