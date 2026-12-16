@@ -4,12 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ParcelGO - Account Details</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
     <header class="navbar">
-        <a href="index.html" class="logo">PARCELGO</a>
+        <a href="index.html" class="postuah-logo" aria-label="POS TUAH Home">
+            <img src="../image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+            <span class="brand-logo-text">
+                <span class="brand-logo-name">PARCEL<span class="brand-logo-go">GO</span></span>
+                <span class="brand-logo-tagline">CAMPUS PARCEL SYSTEM</span>
+            </span>
+        </a>
+
         <nav>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
@@ -91,7 +98,7 @@
                 </div>
 
                 <div class="form-footer-row">
-                    <button type="submit" name="register" class="btn-submit">SAVE</button>
+                    <button type="submit" name="register" class="btn-submit">Save</button>
                 </div>
             </form>
         </section>
@@ -99,12 +106,18 @@
 
     <button type="button" class="chatbot-btn" title="Help">&#127911;</button>
 
- <footer class="footer">
-        <img src="image/footer.jpg" alt="" class="footer-bg-img">
+    <footer class="footer">
+        <img src="../image/footer.jpg" alt="" class="footer-bg-img">
 
         <div class="footer-container">
             <div class="footer-brand">
-                <a href="index.html" class="footer-logo">PARCELGO</a>
+                <a href="index.html" class="postuah-logo footer-brand-logo" aria-label="POS TUAH Home">
+                    <img src="image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+                    <span class="brand-logo-text">
+                        <span class="brand-logo-name footer-logo-name">PARCEL<span class="brand-logo-go">GO</span></span>
+                        <span class="brand-logo-tagline">CAMPUS PARCEL SYSTEM</span>
+                    </span>
+                </a>
                 <p class="footer-desc">
                     Smart Campus Parcel Tracking &amp; Management System. Track your deliveries easily and securely.
                 </p>
@@ -132,7 +145,7 @@
                     View larger map &rarr;
                 </a>
             </div>
-            
+
             <div class="footer-contact">
                 <h3>&#128338; Latest Operating Hours</h3>
                 <ul class="footer-list">
@@ -163,11 +176,11 @@
 
             const registerForm = document.getElementById("registerForm");
             if (registerForm) {
-            registerForm.addEventListener("submit", function (e) {
-                e.preventDefault();
-                window.location.href = "signin.html";
-            });
-        }
+                registerForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    window.location.href = "signin.html";
+                });
+            }
         </script>
     </footer>
 </body>

@@ -14,6 +14,67 @@ body {
   background-color: #ffffff;
 }
 
+/* POS TUAH + PARCELGO Logo */
+.postuah-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.postuah-logo-img {
+  height: 68px;
+  width: auto;
+  max-width: 105px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+  transition: transform 0.25s ease;
+}
+
+.postuah-logo:hover .postuah-logo-img {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.brand-logo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.08;
+}
+
+.brand-logo-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3.0rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.footer-logo-name {
+  font-size: 1.5rem;
+}
+
+.brand-logo-go {
+  color: #7dd3fc;
+}
+
+.brand-logo-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.80rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  letter-spacing: 0.14em;
+  margin-top: 3px;
+}
+
+.footer-brand-logo {
+  margin-bottom: 12px;
+}
+
 /* Top Navigation Bar */
 .navbar {
   background-color: #091d42;
@@ -180,10 +241,9 @@ body {
   background-color: #ffffff;
   color: #2563eb;
   border-color: #ebebeb;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); 
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   overflow: hidden;
-
-transition: background-color 0.3s ease;  /* smooth change when a theme colour is chose */
+  transition: background-color 0.3s ease;  /* smooth change when a theme colour is chose */
 }
 
 /* Reminder Text */
@@ -357,6 +417,7 @@ transition: background-color 0.3s ease;  /* smooth change when a theme colour is
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 6px 16px rgba(119, 135, 199, 0.35);
 }
 
 .signin-card .btn-submit {
@@ -462,7 +523,8 @@ transition: background-color 0.3s ease;  /* smooth change when a theme colour is
   margin-bottom: 20px;
   color: #ffffff;
 }
-.footer-list{
+
+.footer-list {
   margin-top: 5px;
   margin-bottom: 5px;
 }
@@ -476,7 +538,7 @@ transition: background-color 0.3s ease;  /* smooth change when a theme colour is
   border: 0;
   border-radius: 12px;
   margin-bottom: 10px;
-  background-color: #e2e8f0; 
+  background-color: #e2e8f0;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
@@ -548,6 +610,19 @@ transition: background-color 0.3s ease;  /* smooth change when a theme colour is
   .navbar {
     padding: 0 20px;
     height: 75px;
+  }
+
+  .postuah-logo-img {
+    height: 44px;
+    max-width: 72px;
+  }
+
+  .brand-logo-name {
+    font-size: 1.4rem;
+  }
+
+  .brand-logo-tagline {
+    font-size: 0.55rem;
   }
 
   .logo {
