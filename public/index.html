@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcelGO - Home</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+         <a href="index.html" class="postuah-logo" aria-label="POS TUAH Home">
+            <img src="../image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+            <span class="brand-logo-text">
+                <span class="brand-logo-name">PARCEL<span class="brand-logo-go">GO</span></span>
+                <span class="brand-logo-tagline">CAMPUS PARCEL SYSTEM</span>
+            </span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#track-section">Track</a></li>
+                <li><a href="#">History</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="top-right-auth">
+            <a href="signin.html" class="sign-in-top">Sign In</a>
+        </div>
+
+        <section id="track-section" class="hero-content">
+            <h1 class="hero-title">TRACK YOUR PARCEL NOW!</h1>
+
+            <form action="#" method="GET" class="search-bar">
+                <span class="search-icon">&#128269;</span>
+                <input
+                    type="text"
+                    name="tracking_no"
+                    class="search-input"
+                    placeholder="Paste tracking number here...."
+                    required
+                >
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+
+            <p class="reminder-text">Reminder your parcel will appear once it is registered into the system.</p>
+
+            <a href="signin.html" class="cta-signin-box">
+                <span class="cta-text">Sign in into your account</span>
+                <span class="cta-arrow">&rarr;</span>
+            </a>
+        </section>
+    </main>
+
+    <button type="button" class="chatbot-btn" title="Help">&#127911;</button>
+
+   <footer class="footer">
+        <img src="../image/footer.jpg" alt="" class="footer-bg-img">
+
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">PARCELGO</a>
+                <p class="footer-desc">
+                    Smart Campus Parcel Tracking &amp; Management System. Track your deliveries easily and securely.
+                </p>
+                <p id="visits" class="footer-visits"></p>
+            </div>
+
+            <div class="map-container">
+                <h4>&#128205; Our location: Pusat Persatuan Pelajar, UTeM</h4>
+                <iframe
+                    title="Map showing the location of Pusat Persatuan Pelajar, UTeM"
+                    class="footer-map"
+                    loading="lazy"
+                    src="https://www.openstreetmap.org/export/embed?bbox=102.31719732284547%2C2.3090704759438596%2C102.32064664363863%2C2.3111367784498515&amp;layer=mapnik&amp;marker=2.3101050218366495%2C102.31892198324203">
+                </iframe>
+                <p class="map-address">
+                    Universiti Teknikal Malaysia Melaka,<br>
+                    Pusat Persatuan Pelajar UTeM ,<br>
+                    Hang Tuah Jaya, 76100 Durian Tunggal, Melaka.
+                </p>
+                <a
+                    target="_blank"
+                    rel="noopener"
+                    class="map-link"
+                    href="https://www.openstreetmap.org/?mlat=2.310105&amp;mlon=102.318922#map=19/2.310104/102.318922">
+                    View larger map &rarr;
+                </a>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>&#128338; Latest Operating Hours</h3>
+                <ul class="footer-list">
+                    <li>Monday – Friday: 9:00 AM – 9:00 PM</li>
+                    <li>Saturday &amp; Sunday: 2:00 PM – 6:00 PM</li>
+                    <li>Public Holidays / University Holidays: Closed</li>
+                </ul>
+
+                <h3 class="footer-subheading">&#128179; Service Charge</h3>
+                <ul class="footer-list">
+                    <li>Only RM1 per parcel (flat rate).</li>
+                    <li>Cashless payment only (DuitNow / eWallet).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 ParcelGO. All rights reserved.</p>
+        </div>
+
+        <script>
+            const visitsEl = document.getElementById("visits");
+            if (visitsEl) {
+                const count = (Number(localStorage.getItem("visitCount")) || 0) + 1;
+                localStorage.setItem("visitCount", count);
+                visitsEl.textContent = "You have opened this page " + count + " time(s) in this browser.";
+            }
+
+            const registerForm = document.getElementById("registerForm");
+            if (registerForm) {
+            registerForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                window.location.href = "signin.html";
+            });
+        }
+        </script>
+    </footer>
+</body>
+</html>
