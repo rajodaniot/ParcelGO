@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParcelGo – User List</title>
+</head>
+
+<body>
+<header class="navbar">
+  <a class="logo brand-lockup" href="dashboard.html" title="Go to Home" aria-label="ParcelGO, Campus Parcel System, go to Home">
+    <img class="brand-icon" src="../../assets/img/logo.png" alt="">
+    <span class="brand-text">
+      <span class="brand-name">PARCEL<span class="go">GO</span></span>
+      <span class="brand-sub">CAMPUS PARCEL SYSTEM</span>
+    </span>
+  </a>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open menu">
+  <label for="menu-toggle" class="burger" aria-hidden="true">&#9776;</label>
+  <nav class="nav-links">
+    <ul>
+      <li><a href="dashboard.html">Home</a></li>
+      <li>
+        <details class="dd">
+          <summary>Parcel <span class="chev">&#9660;</span></summary>
+          <div class="dd-menu">
+            <a href="parcels/register.html">Register Parcel</a>
+            <a href="parcels/list.html">Parcel List</a>
+            <a href="parcels/collection.html">Parcel Collection</a>
+          </div>
+        </details>
+      </li>
+      <li><a class="here" href="users.html">User</a></li>
+      
+      <li class="m-only">
+        <details class="dd">
+          <summary>Settings <span class="chev">&#9660;</span></summary>
+          <div class="dd-menu">
+            <a href="settings/profile.html">Profile</a>
+            <a href="settings/admin_roles.html">Admin &amp; Roles</a>
+            <a href="settings/audit_log.html">Audit Log</a>
+            <a href="settings/general.html">General Settings</a>
+          </div>
+        </details>
+      </li>
+      <li class="gear-li"><a class="gear" href="settings/profile.html" aria-label="Settings">&#9881;</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="head">
+    <h1>USER LIST</h1>
+    <label class="search">
+      <span aria-hidden="true">&#128269;</span>
+      <input name="q" type="search" placeholder="Enter User Detail" aria-label="Search users">
+    </label>
+    <div class="sortbar" style="flex-basis:100%">
+      <a class="dir" href="#" title="Toggle order" aria-label="Toggle sort order">&#8645;</a>
+      <select id="sort" name="sort" aria-label="Sort by">
+        <option value="added">Sort By: Recently Added</option>
+        <option value="registered">Sort By: Registration Date</option>
+        <option value="login">Sort By: Last Login</option>
+        <option value="id">Sort By: User ID</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>USER ID</th><th>PHONE NO.</th><th>TOTAL<br>PARCEL</th>
+          <th>REGISTERED<br>DATE</th><th>LAST<br>LOGIN</th><th>ROLE</th><th>ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="7" class="empty">No users registered yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+  <button class="fab-back" onclick="history.back()" aria-label="Back">&#8592;</button>
+  <button class="chatbot-btn" aria-label="Chatbot">&#127911;</button>
+</body>
+</html>
