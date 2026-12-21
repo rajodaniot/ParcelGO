@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParcelGo – Admin & Role</title>
+</head>
+
+<body>
+<header class="navbar">
+  <a class="logo brand-lockup" href="../dashboard.html" title="Go to Home" aria-label="ParcelGO, Campus Parcel System, go to Home">
+    <img class="brand-icon" src="../../../assets/img/logo.png" alt="">
+    <span class="brand-text">
+      <span class="brand-name">PARCEL<span class="go">GO</span></span>
+      <span class="brand-sub">CAMPUS PARCEL SYSTEM</span>
+    </span>
+  </a>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open menu">
+  <label for="menu-toggle" class="burger" aria-hidden="true">&#9776;</label>
+  <nav class="nav-links">
+    <ul>
+      <li><a href="../dashboard.html">Home</a></li>
+      <li>
+        <details class="dd">
+          <summary>Parcel <span class="chev">&#9660;</span></summary>
+          <div class="dd-menu">
+            <a href="../parcels/register.html">Register Parcel</a>
+            <a href="../parcels/list.html">Parcel List</a>
+            <a href="../parcels/collection.html">Parcel Collection</a>
+          </div>
+        </details>
+      </li>
+      <li><a href="../users.html">User</a></li>
+      <!-- Mobile only: replaces the gear icon -->
+      <li class="m-only">
+        <details class="dd" open>
+          <summary class="here">Settings <span class="chev">&#9660;</span></summary>
+          <div class="dd-menu">
+            <a href="profile.html">Profile</a>
+            <a href="admin_roles.html" aria-current="page">Admin &amp; Roles</a>
+            <a href="audit_log.html">Audit Log</a>
+            <a href="general.html">General Settings</a>
+          </div>
+        </details>
+      </li>
+      <li class="gear-li"><a class="gear" href="profile.html" aria-label="Settings">&#9881;</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="settings">
+  <aside class="side">
+    <h2>Settings</h2>
+      <a class="sb" href="profile.html">Profile</a>
+      <a class="sb active" href="admin_roles.html">Admin &amp; Role</a>
+      <a class="sb" href="audit_log.html">Audit Log</a>
+      <a class="sb" href="general.html">General Settings</a>
+  </aside>
+  <main class="content">
+    <h1 class="title">ADMIN &amp; ROLE</h1>
+    <div class="card tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>USER ID</th><th>NAME</th><th>ROLE</th><th>PERMISSION</th><th>ACTION</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="5" class="empty">No admins registered yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- ===== Back button (phones) and chatbot button ===== -->
+<button class="fab-back" onclick="history.back()" aria-label="Back">&#8592;</button>
+<button class="chatbot-btn" aria-label="Chatbot">&#127911;</button>
+</body>
+</html>
