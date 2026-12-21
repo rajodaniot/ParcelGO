@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcelGO - Parcel Details</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="postuah-logo" aria-label="ParcelGO Home">
+            <img src="../../image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+            <strong class="brand-logo-text">
+                <strong class="brand-logo-name">PARCEL<strong class="brand-logo-go">GO</strong></strong>
+                <small class="brand-logo-tagline">CAMPUS PARCEL SYSTEM</small>
+            </strong>
+        </a>
+
+        <nav class="admin-nav" aria-label="Main Navigation">
+            <ul class="admin-nav-links">
+                <li><a href="../index.html" class="admin-nav-item">Home</a></li>
+
+                <li class="nav-dropdown">
+                    <button type="button" class="admin-nav-item nav-dropdown-toggle is-active" aria-expanded="false">
+                        Parcel <strong class="caret">&#9662;</strong>
+                    </button>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="register.html">Register Parcel</a></li>
+                        <li><a href="list.html">Parcel List</a></li>
+                        <li><a href="collection.html" class="is-sub-active">Parcel Collection</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="#" class="admin-nav-item">User</a></li>
+                <li>
+                    <a href="#" class="admin-settings-btn" title="Settings" aria-label="Settings">&#9881;</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="parcel-page-bg">
+        <section class="details-card" aria-label="Parcel details">
+            <div class="details-header">
+                <h1 class="details-title">PARCEL DETAILS</h1>
+                <div class="details-actions">
+                    <button type="button" id="editBtn" class="details-btn-secondary">EDIT</button>
+                    <button type="submit" form="detailsForm" id="saveBtn" class="details-btn-primary" disabled>SAVE CHANGES</button>
+                </div>
+            </div>
+
+            <p id="detailsNotice" class="details-notice" hidden></p>
+
+            <form id="detailsForm" class="details-grid">
+                <div class="details-field">
+                    <label for="detailName" class="details-label">&#128100; Name</label>
+                    <input type="text" id="detailName" class="pill-input" disabled>
+                </div>
+
+                <div class="details-field">
+                    <label for="detailCollectorId" class="details-label">&#128179; Collector ID :</label>
+                    <input type="text" id="detailCollectorId" class="pill-input" placeholder="e.g. D032510609" disabled>
+                </div>
+
+                <div class="details-field">
+                    <label for="detailTracking" class="details-label">&#128230; Tracking No. :</label>
+                    <input type="text" id="detailTracking" class="pill-input" disabled required>
+                </div>
+
+                <div class="details-field">
+                    <label for="detailStatus" class="details-label">&#9989; Status :</label>
+                    <select id="detailStatus" class="pill-select" disabled>
+                        <option value="NOT COLLECTED">Not Collected</option>
+                        <option value="COLLECTED">Collected</option>
+                    </select>
+                </div>
+
+                <div class="details-field">
+                    <label for="detailParcelNo" class="details-label">&#128234; Parcel No.</label>
+                    <input type="text" id="detailParcelNo" class="pill-input" disabled required>
+                </div>
+
+                <div class="details-field"></div>
+
+                <div class="details-field">
+                    <label for="detailRackNo" class="details-label">&#128451; Rack No.</label>
+                    <input type="text" id="detailRackNo" class="pill-input" disabled>
+                </div>
+
+                <div class="details-field">
+                    <label for="detailShelf" class="details-label">&#128218; Shelf :</label>
+                    <input type="text" id="detailShelf" class="pill-input" disabled>
+                </div>
+
+                <div class="details-field">
+                    <label for="detailColor" class="details-label">&#127912; Color</label>
+                    <input type="text" id="detailColor" class="pill-input" disabled>
+                </div>
+
+                <div class="details-field">
+                    <label for="detailSize" class="details-label">&#128207; Size :</label>
+                    <select id="detailSize" class="pill-select" disabled>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                    </select>
+                </div>
+
+                <div class="details-field">
+                    <label for="detailArrival" class="details-label">&#128197; Arrival Date :</label>
+                    <input type="text" id="detailArrival" class="pill-input" disabled>
+                </div>
+            </form>
+
+            <div class="details-footer-nav">
+                <a href="collection.html" class="details-back-link">&larr; Back to Collection</a>
+                <a href="list.html" class="details-back-link">View Parcel List &rarr;</a>
+            </div>
+        </section>
+    </main>
+    
+<button type="button" class="chatbot-btn" title="Help" aria-label="Help">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+        <path d="M21 19a4 4 0 0 1-4 4h-4"></path>
+        <circle cx="12" cy="23" r="0.8" fill="#ffffff"></circle>
+    </svg>
+</button>
+
+    <script>
+        // Dropdown click-only
+        document.querySelectorAll(".nav-dropdown-toggle").forEach((btn) => {
+            btn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                const parent = this.closest(".nav-dropdown");
+                document.querySelectorAll(".nav-dropdown.open").forEach((drop) => {
+                    if (drop !== parent) {
+                        drop.classList.remove("open");
+                        const t = drop.querySelector(".nav-dropdown-toggle");
+                        if (t) t.setAttribute("aria-expanded", "false");
+                    }
+                });
+                const isOpen = parent.classList.toggle("open");
+                this.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            });
+        });
+
+        document.addEventListener("click", () => {
+            document.querySelectorAll(".nav-dropdown.open").forEach((drop) => {
+                drop.classList.remove("open");
+                const t = drop.querySelector(".nav-dropdown-toggle");
+                if (t) t.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const targetId = params.get("id");
+
+        function loadParcels() {
+            try {
+                const saved = JSON.parse(localStorage.getItem("parcelgo_parcels") || "[]");
+                return Array.isArray(saved) ? saved : [];
+            } catch {
+                return [];
+            }
+        }
+
+        const parcels = loadParcels();
+        const parcelIndex = parcels.findIndex((p, i) => String(p.id ?? i) === String(targetId));
+        const parcel = parcelIndex >= 0 ? parcels[parcelIndex] : null;
+
+        const editBtn = document.getElementById("editBtn");
+        const saveBtn = document.getElementById("saveBtn");
+        const noticeEl = document.getElementById("detailsNotice");
+        const formEl = document.getElementById("detailsForm");
+
+        const fields = {
+            name: document.getElementById("detailName"),
+            collectorId: document.getElementById("detailCollectorId"),
+            trackingNo: document.getElementById("detailTracking"),
+            status: document.getElementById("detailStatus"),
+            parcelNo: document.getElementById("detailParcelNo"),
+            rackNo: document.getElementById("detailRackNo"),
+            shelf: document.getElementById("detailShelf"),
+            color: document.getElementById("detailColor"),
+            size: document.getElementById("detailSize"),
+            arrivalDate: document.getElementById("detailArrival")
+        };
+
+        function showNotice(msg, isError = false) {
+            noticeEl.hidden = false;
+            noticeEl.textContent = msg;
+            noticeEl.className = "details-notice " + (isError ? "is-error" : "is-success");
+        }
+
+        if (!parcel) {
+            showNotice("Parcel record not found. Please search again from Parcel Collection.", true);
+            editBtn.disabled = true;
+        } else {
+            fields.name.value = parcel.recipient_name || "";
+            fields.collectorId.value = parcel.collector_id || "";
+            fields.trackingNo.value = parcel.tracking_no || "";
+            fields.status.value = String(parcel.status || "NOT COLLECTED").toUpperCase() === "COLLECTED" ? "COLLECTED" : "NOT COLLECTED";
+            fields.parcelNo.value = parcel.package_no || "";
+            fields.rackNo.value = parcel.shelf_no || "";
+            fields.shelf.value = parcel.layer_no || "";
+            fields.color.value = parcel.color || "";
+            fields.size.value = parcel.size || "M";
+            fields.arrivalDate.value = parcel.arrival_date || "";
+        }
+
+        function setEditing(enabled) {
+            Object.values(fields).forEach((el) => {
+                el.disabled = !enabled;
+            });
+            saveBtn.disabled = !enabled;
+        }
+
+        editBtn.addEventListener("click", () => {
+            if (!parcel) return;
+            setEditing(true);
+            showNotice("Editing mode enabled. Update details or status, then click SAVE CHANGES.");
+        });
+
+        formEl.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (parcelIndex < 0) return;
+
+            parcels[parcelIndex] = {
+                ...parcels[parcelIndex],
+                recipient_name: fields.name.value.trim(),
+                collector_id: fields.collectorId.value.trim(),
+                tracking_no: fields.trackingNo.value.trim(),
+                status: fields.status.value,
+                package_no: fields.parcelNo.value.trim(),
+                shelf_no: fields.rackNo.value.trim(),
+                layer_no: fields.shelf.value.trim(),
+                color: fields.color.value.trim(),
+                size: fields.size.value,
+                arrival_date: fields.arrivalDate.value.trim()
+            };
+
+            localStorage.setItem("parcelgo_parcels", JSON.stringify(parcels));
+            setEditing(false);
+            showNotice("Changes saved! Parcel List and Collection status have been updated.");
+        });
+    </script>
+</body>
+</html>
