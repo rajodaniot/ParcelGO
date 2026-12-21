@@ -1,0 +1,172 @@
+// Click-only dropdown toggle
+document.querySelectorAll(".nav-dropdown-toggle").forEach((btn) => {
+    btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const parent = this.closest(".nav-dropdown");
+
+        document.querySelectorAll(".nav-dropdown.open").forEach((drop) => {
+            if (drop !== parent) {
+                drop.classList.remove("open");
+                const otherToggle = drop.querySelector(".nav-dropdown-toggle");
+                if (otherToggle) otherToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        const isOpen = parent.classList.toggle("open");
+        this.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+});
+
+document.addEventListener("click", function () {
+    document.querySelectorAll(".nav-dropdown.open").forEach((drop) => {
+        drop.classList.remove("open");
+        const toggle = drop.querySelector(".nav-dropdown-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+    });
+});
+
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+        document.querySelectorAll(".nav-dropdown.open").forEach((drop) => {
+            drop.classList.remove("open");
+            const toggle = drop.querySelector(".nav-dropdown-toggle");
+            if (toggle) toggle.setAttribute("aria-expanded", "false");
+        });
+    }
+});
+
+// Visit counter
+const visitsEl = document.getElementById("visits");
+if (visitsEl) {
+    const count = (Number(localStorage.getItem("visitCount")) || 0) + 1;
+    localStorage.setItem("visitCount", count);
+    visitsEl.textContent = "You have opened this page " + count + " time(s) in this browser.";
+}
+
+// LocalStorage draft save / restore / forget
+const formEl = document.getElementById("registerParcelForm");
+const packageNoEl = document.getElementById("package_no");
+const recipientNameEl = document.getElementById("recipient_name");
+const shelfNoEl = document.getElementById("shelf_no");
+const parcelSizeEl = document.getElementById("parcel_size");
+const parcelColorEl = document.getElementById("parcel_color");
+const colorPickerEl = document.getElementById("color_swatch_picker");
+const layerNoEl = document.getElementById("layer_no");
+const clearSavedBtn = document.getElementById("clearSaved");
+const formResult = document.getElementById("formResult");
+const resultBody = document.getElementById("resultBody");
+
+const STORAGE_KEYS = {
+    name: "parcelgo_saved_name",
+    shelf: "parcelgo_saved_shelf",
+    size: "parcelgo_saved_size",
+    color: "parcelgo_saved_color",
+    swatch: "parcelgo_saved_swatch",
+    layer: "parcelgo_saved_layer"
+};
+
+function restoreDraft() {
+    if (!recipientNameEl || !shelfNoEl || !parcelSizeEl || !parcelColorEl || !colorPickerEl || !layerNoEl) return;
+
+    recipientNameEl.value = localStorage.getItem(STORAGE_KEYS.name) || "";
+    if (localStorage.getItem(STORAGE_KEYS.shelf)) shelfNoEl.value = localStorage.getItem(STORAGE_KEYS.shelf);
+    if (localStorage.getItem(STORAGE_KEYS.size)) parcelSizeEl.value = localStorage.getItem(STORAGE_KEYS.size);
+    parcelColorEl.value = localStorage.getItem(STORAGE_KEYS.color) || "";
+    colorPickerEl.value = localStorage.getItem(STORAGE_KEYS.swatch) || "#5c527f";
+    if (localStorage.getItem(STORAGE_KEYS.layer)) layerNoEl.value = localStorage.getItem(STORAGE_KEYS.layer);
+}
+
+restoreDraft();
+
+if (recipientNameEl) {
+    recipientNameEl.addEventListener("input", () => localStorage.setItem(STORAGE_KEYS.name, recipientNameEl.value));
+}
+if (shelfNoEl) {
+    shelfNoEl.addEventListener("change", () => localStorage.setItem(STORAGE_KEYS.shelf, shelfNoEl.value));
+}
+if (parcelSizeEl) {
+    parcelSizeEl.addEventListener("change", () => localStorage.setItem(STORAGE_KEYS.size, parcelSizeEl.value));
+}
+if (parcelColorEl) {
+    parcelColorEl.addEventListener("input", () => localStorage.setItem(STORAGE_KEYS.color, parcelColorEl.value));
+}
+if (layerNoEl) {
+    layerNoEl.addEventListener("change", () => localStorage.setItem(STORAGE_KEYS.layer, layerNoEl.value));
+}
+
+if (colorPickerEl && parcelColorEl) {
+    colorPickerEl.addEventListener("input", () => {
+        localStorage.setItem(STORAGE_KEYS.swatch, colorPickerEl.value);
+        if (!parcelColorEl.value.trim()) {
+            parcelColorEl.value = colorPickerEl.value;
+            localStorage.setItem(STORAGE_KEYS.color, parcelColorEl.value);
+        }
+    });
+}
+
+if (clearSavedBtn) {
+    clearSavedBtn.addEventListener("click", () => {
+        Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key));
+        if (recipientNameEl) recipientNameEl.value = "";
+        if (shelfNoEl) shelfNoEl.selectedIndex = 0;
+        if (parcelSizeEl) parcelSizeEl.selectedIndex = 0;
+        if (parcelColorEl) parcelColorEl.value = "";
+        if (colorPickerEl) colorPickerEl.value = "#5c527f";
+        if (layerNoEl) layerNoEl.selectedIndex = 0;
+    });
+}
+
+function formatDate(text) {
+    if (!text) return "-";
+    const [year, month, day] = text.split("-");
+    if (!year || !month || !day) return text;
+    return `${day}/${month}/${year}`;
+}
+
+function addRow(label, value, swatchColor) {
+    if (!resultBody) return;
+    const row = document.createElement("tr");
+    const th = document.createElement("th");
+    th.textContent = label;
+
+    const td = document.createElement("td");
+    if (swatchColor) {
+        const swatch = document.createElement("span");
+        swatch.className = "swatch";
+        swatch.style.backgroundColor = swatchColor;
+        td.appendChild(swatch);
+    }
+    td.append(value);
+    row.append(th, td);
+    resultBody.appendChild(row);
+}
+
+if (formEl) {
+    formEl.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!resultBody || !formResult) return;
+        resultBody.innerHTML = "";
+
+        const data = formEl.elements;
+        const swatchVal = colorPickerEl ? colorPickerEl.value : "#5c527f";
+        const colorText = (data.parcel_color?.value || "").trim() || swatchVal;
+
+        addRow("Package Number", (packageNoEl?.value || "").trim());
+        addRow("Tracking No.", (data.tracking_no?.value || "").trim());
+        addRow("Name", (data.recipient_name?.value || "").trim());
+        addRow("Arrival Date", formatDate(data.arrival_date?.value));
+        addRow("Shelf No.", data.shelf_no?.value || "-");
+        addRow("Size", data.parcel_size?.value || "-");
+        addRow("Color", colorText, swatchVal);
+        addRow("Layer No.", data.layer_no?.value || "-");
+        addRow("Submitted on", new Date().toLocaleString("en-GB"));
+
+        formResult.hidden = false;
+        formResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    formEl.addEventListener("reset", () => {
+        if (formResult) formResult.hidden = true;
+        if (resultBody) resultBody.innerHTML = "";
+    });
+}

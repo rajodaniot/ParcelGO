@@ -1,3 +1,31 @@
+<?php
+$storageFile = __DIR__ . '/../storage/parcels.json';
+$parcels = [];
+
+if (file_exists($storageFile)) {
+    $decoded = json_decode((string)file_get_contents($storageFile), true);
+    if (is_array($decoded)) {
+        $parcels = $decoded;
+    }
+}
+
+$trackingQuery = trim((string)($_GET['tracking_no'] ?? ''));
+$searched = isset($_GET['tracking_no']);
+$matches = [];
+
+if ($searched && $trackingQuery !== '') {
+    $q = mb_strtolower($trackingQuery);
+    foreach ($parcels as $p) {
+        $track = mb_strtolower((string)($p['tracking_no'] ?? ''));
+        $pkg   = mb_strtolower((string)($p['package_no'] ?? ''));
+        if (str_contains($track, $q) || str_contains($pkg, $q)) {
+            $matches[] = $p;
+        }
+    }
+}
+
+$copyrightYear = date('Y');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +37,7 @@
 <body>
 
     <header class="navbar">
-         <a href="index.html" class="postuah-logo" aria-label="POS TUAH Home">
+        <a href="index.php" class="postuah-logo" aria-label="POS TUAH Home">
             <img src="../image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
             <span class="brand-logo-text">
                 <span class="brand-logo-name">PARCEL<span class="brand-logo-go">GO</span></span>
@@ -18,8 +46,8 @@
         </a>
         <nav>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#track-section">Track</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="index.php#track-section">Track</a></li>
                 <li><a href="#">History</a></li>
                 <li><a href="#">About</a></li>
             </ul>
@@ -34,17 +62,38 @@
         <section id="track-section" class="hero-content">
             <h1 class="hero-title">TRACK YOUR PARCEL NOW!</h1>
 
-            <form action="#" method="GET" class="search-bar">
+            <form action="index.php#track-section" method="GET" class="search-bar">
                 <span class="search-icon">&#128269;</span>
                 <input
                     type="text"
                     name="tracking_no"
+                    value="<?= htmlspecialchars($trackingQuery) ?>"
                     class="search-input"
                     placeholder="Paste tracking number here...."
                     required
                 >
                 <button type="submit" class="search-btn">Search</button>
             </form>
+
+            <?php if ($searched): ?>
+                <div class="track-result-box">
+                    <?php if (empty($matches)): ?>
+                        <p class="reminder-text">No parcel found for "<?= htmlspecialchars($trackingQuery) ?>".</p>
+                    <?php else: ?>
+                        <?php foreach ($matches as $item): ?>
+                            <?php $isCollected = strtoupper((string)($item['status'] ?? '')) === 'COLLECTED'; ?>
+                            <div class="track-result-card">
+                                <strong><?= htmlspecialchars((string)($item['tracking_no'] ?? '-')) ?></strong>
+                                <span>Parcel No: <?= htmlspecialchars((string)($item['package_no'] ?? '-')) ?></span>
+                                <span>Shelf: <?= htmlspecialchars((string)($item['shelf_no'] ?? '-')) ?> / Layer: <?= htmlspecialchars((string)($item['layer_no'] ?? '-')) ?></span>
+                                <span class="status-pill <?= $isCollected ? 'is-collected' : 'is-pending' ?>">
+                                    <?= $isCollected ? 'COLLECTED' : 'NOT COLLECTED' ?>
+                                </span>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
 
             <p class="reminder-text">Reminder your parcel will appear once it is registered into the system.</p>
 
@@ -57,12 +106,12 @@
 
     <button type="button" class="chatbot-btn" title="Help">&#127911;</button>
 
-   <footer class="footer">
+    <footer class="footer">
         <img src="../image/footer.jpg" alt="" class="footer-bg-img">
 
         <div class="footer-container">
             <div class="footer-brand">
-                <a href="index.html" class="footer-logo">PARCELGO</a>
+                <a href="index.php" class="footer-logo">PARCELGO</a>
                 <p class="footer-desc">
                     Smart Campus Parcel Tracking &amp; Management System. Track your deliveries easily and securely.
                 </p>
@@ -90,7 +139,7 @@
                     View larger map &rarr;
                 </a>
             </div>
-            
+
             <div class="footer-contact">
                 <h3>&#128338; Latest Operating Hours</h3>
                 <ul class="footer-list">
@@ -108,7 +157,7 @@
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 ParcelGO. All rights reserved.</p>
+            <p>&copy; <?= htmlspecialchars($copyrightYear) ?> ParcelGO. All rights reserved.</p>
         </div>
 
         <script>
@@ -121,11 +170,11 @@
 
             const registerForm = document.getElementById("registerForm");
             if (registerForm) {
-            registerForm.addEventListener("submit", function (e) {
-                e.preventDefault();
-                window.location.href = "signin.html";
-            });
-        }
+                registerForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    window.location.href = "signin.html";
+                });
+            }
         </script>
     </footer>
 </body>

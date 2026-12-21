@@ -1,16 +1,70 @@
+<?php
+session_start();
+
+$usersFile = __DIR__ . '/../storage/users.json';
+$errorMsg = '';
+$successMsg = '';
+
+if (!empty($_SESSION['flash_success'])) {
+    $successMsg = (string)$_SESSION['flash_success'];
+    unset($_SESSION['flash_success']);
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
+    $username = trim((string)($_POST['username'] ?? ''));
+    $password = (string)($_POST['password'] ?? '');
+
+    $users = [];
+    if (file_exists($usersFile)) {
+        $decoded = json_decode((string)file_get_contents($usersFile), true);
+        if (is_array($decoded)) {
+            $users = $decoded;
+        }
+    }
+
+    $matchedUser = null;
+    foreach ($users as $u) {
+        if (strcasecmp((string)($u['username'] ?? ''), $username) === 0) {
+            $matchedUser = $u;
+            break;
+        }
+    }
+
+    if ($matchedUser && password_verify($password, (string)($matchedUser['password'] ?? ''))) {
+        session_regenerate_id(true);
+        $_SESSION['user'] = [
+            'id'       => $matchedUser['id'] ?? null,
+            'username' => $matchedUser['username'] ?? $username,
+            'fullname' => $matchedUser['fullname'] ?? $username,
+            'role'     => $matchedUser['role'] ?? 'student',
+        ];
+
+        if (($matchedUser['role'] ?? '') === 'admin') {
+            header('Location: admin/list.php');
+        } else {
+            header('Location: index.php');
+        }
+        exit;
+    }
+
+    $errorMsg = 'Invalid username or password.';
+}
+
+$copyrightYear = date('Y');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ParcelGO - Sign In</title>
-<link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
     <header class="navbar">
-         <a href="index.html" class="postuah-logo" aria-label="POS TUAH Home">
-          <img src="../image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+        <a href="index.php" class="postuah-logo" aria-label="POS TUAH Home">
+            <img src="../image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
             <span class="brand-logo-text">
                 <span class="brand-logo-name">PARCEL<span class="brand-logo-go">GO</span></span>
                 <span class="brand-logo-tagline">CAMPUS PARCEL SYSTEM</span>
@@ -18,8 +72,8 @@
         </a>
         <nav>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#track-section">Track</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="index.php#track-section">Track</a></li>
                 <li><a href="#">History</a></li>
                 <li><a href="#">About</a></li>
             </ul>
@@ -30,7 +84,15 @@
         <section class="form-card signin-card">
             <h1 class="form-title">SIGN IN</h1>
 
-            <form action="#" method="POST">
+            <?php if ($successMsg !== ''): ?>
+                <p class="details-notice is-success"><?= htmlspecialchars($successMsg) ?></p>
+            <?php endif; ?>
+
+            <?php if ($errorMsg !== ''): ?>
+                <p class="details-notice is-error"><?= htmlspecialchars($errorMsg) ?></p>
+            <?php endif; ?>
+
+            <form action="signin.php" method="POST">
                 <div class="form-group">
                     <label for="username">&#128100; Username:</label>
                     <input
@@ -56,18 +118,18 @@
                 <button type="submit" name="login" class="btn-submit">Sign In</button>
             </form>
 
-            <a href="register.html" class="register-link">Don't have an account yet? Register Now!</a>
+            <a href="register.php" class="register-link">Don't have an account yet? Register Now!</a>
         </section>
     </main>
 
     <button type="button" class="chatbot-btn" title="Help">&#127911;</button>
 
-  <footer class="footer">
+    <footer class="footer">
         <img src="../image/footer.jpg" alt="" class="footer-bg-img">
 
         <div class="footer-container">
             <div class="footer-brand">
-                <a href="index.html" class="footer-logo">PARCELGO</a>
+                <a href="index.php" class="footer-logo">PARCELGO</a>
                 <p class="footer-desc">
                     Smart Campus Parcel Tracking &amp; Management System. Track your deliveries easily and securely.
                 </p>
@@ -95,7 +157,7 @@
                     View larger map &rarr;
                 </a>
             </div>
-            
+
             <div class="footer-contact">
                 <h3>&#128338; Latest Operating Hours</h3>
                 <ul class="footer-list">
@@ -113,7 +175,7 @@
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 ParcelGO. All rights reserved.</p>
+            <p>&copy; <?= htmlspecialchars($copyrightYear) ?> ParcelGO. All rights reserved.</p>
         </div>
 
         <script>
@@ -123,14 +185,6 @@
                 localStorage.setItem("visitCount", count);
                 visitsEl.textContent = "You have opened this page " + count + " time(s) in this browser.";
             }
-
-            const registerForm = document.getElementById("registerForm");
-            if (registerForm) {
-            registerForm.addEventListener("submit", function (e) {
-                e.preventDefault();
-                window.location.href = "signin.html";
-            });
-        }
         </script>
     </footer>
 </body>
