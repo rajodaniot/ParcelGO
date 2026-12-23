@@ -1,12 +1,14 @@
 <?php require_once __DIR__ . '/../../../app/config/app.php';
 $page = 'audit_log';
 $title = 'Audit-Log';
+$css = ['admin.css'];
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <?php require_once ROOT . '/views/shared/head.php';?>
+  <script src="<?= BASE_URL ?>/assets/js/audit-log.js" defer></script>
 </head>
 
 <body>

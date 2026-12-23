@@ -1,12 +1,14 @@
 <?php require_once __DIR__ . '/../../../app/config/app.php';
 $page = 'general';
 $title = 'General';
+$css = ['admin.css'];
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <?php require_once ROOT . '/views/shared/head.php';?>
+  <script src="<?= BASE_URL ?>/assets/js/general-settings.js" defer></script>
 </head>
 
 <body>
