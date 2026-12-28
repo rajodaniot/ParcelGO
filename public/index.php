@@ -28,12 +28,14 @@ $copyrightYear = date('Y');
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ParcelGO - Home</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
+
 <body>
 
     <header class="navbar">
@@ -70,8 +72,7 @@ $copyrightYear = date('Y');
                     value="<?= htmlspecialchars($trackingQuery) ?>"
                     class="search-input"
                     placeholder="Paste tracking number here...."
-                    required
-                >
+                    required>
                 <button type="submit" class="search-btn">Search</button>
             </form>
 
@@ -170,7 +171,7 @@ $copyrightYear = date('Y');
 
             const registerForm = document.getElementById("registerForm");
             if (registerForm) {
-                registerForm.addEventListener("submit", function (e) {
+                registerForm.addEventListener("submit", function(e) {
                     e.preventDefault();
                     window.location.href = "signin.html";
                 });
@@ -178,4 +179,5 @@ $copyrightYear = date('Y');
         </script>
     </footer>
 </body>
+
 </html>

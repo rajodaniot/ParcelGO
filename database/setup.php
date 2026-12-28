@@ -2,98 +2,100 @@
 define('SKIP_DB_SELECT', true);
 require_once __DIR__ . '/../app/config/db.php';
 
-$sqlDb = "CREATE DATABASE IF NOT EXISTS `" . DB_NAME . "`";
+$sqlDb = "CREATE DATABASE IF NOT EXISTS `" . DB_NAME . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci";
 if (!mysqli_query($conn, $sqlDb)) {
     die("Ralat cipta database: " . mysqli_error($conn));
 }
 echo "Database '" . DB_NAME . "' sedia.<br>";
 
-mysqli_select_db($conn, DB_NAME);
+if (!mysqli_select_db($conn, DB_NAME)) {
+    die("Gagal pilih database: " . mysqli_error($conn));
+}
 
 $tables = [
-    "USER" => "CREATE TABLE IF NOT EXISTS `USER` (
-        `USER_ID` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-        `USERNAME` VARCHAR(50) NOT NULL,
-        `PASSWORD` VARCHAR(255) NOT NULL,
-        `FULLNAME` VARCHAR(100) NOT NULL,
-        `MATRIC_STAFF_ID` VARCHAR(20) NOT NULL,
-        `PHONE_NO` VARCHAR(15) NOT NULL,
-        `EMAIL` VARCHAR(100) NOT NULL,
-        `GENDER` VARCHAR(6) NOT NULL,
-        `ROLE` VARCHAR(10) NOT NULL,
-        PRIMARY KEY (`USER_ID`),
-        UNIQUE (`USERNAME`),
-        UNIQUE (`MATRIC_STAFF_ID`),
-        UNIQUE (`EMAIL`)
-    )",
+    "user" => "CREATE TABLE IF NOT EXISTS `user` (
+        `user_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        `username` VARCHAR(50) NOT NULL,
+        `password` VARCHAR(255) NOT NULL,
+        `fullname` VARCHAR(100) NOT NULL,
+        `matric_staff_id` VARCHAR(20) NOT NULL,
+        `phone_no` VARCHAR(15) NOT NULL,
+        `email` VARCHAR(100) NOT NULL,
+        `gender` VARCHAR(10) NOT NULL,
+        `role` VARCHAR(10) NOT NULL,
+        PRIMARY KEY (`user_id`),
+        UNIQUE (`username`),
+        UNIQUE (`matric_staff_id`),
+        UNIQUE (`email`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
 
-    "STORAGE_LOCATION" => "CREATE TABLE IF NOT EXISTS `STORAGE_LOCATION` (
-        `LOCATION_ID` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-        `RACK_NO` VARCHAR(10) NOT NULL,
-        `LAYER` INT(2) NOT NULL,
-        PRIMARY KEY (`LOCATION_ID`)
-    )",
+    "storage_location" => "CREATE TABLE IF NOT EXISTS `storage_location` (
+        `location_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        `rack_no` VARCHAR(10) NOT NULL,
+        `layer` INT NOT NULL,
+        PRIMARY KEY (`location_id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
 
-    "PARCEL" => "CREATE TABLE IF NOT EXISTS `PARCEL` (
-        `PARCEL_NO` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-        `TRACKING_NO` VARCHAR(50) NOT NULL,
-        `SIZE` VARCHAR(10) NOT NULL,
-        `COLOUR` VARCHAR(30) DEFAULT NULL,
-        `ARRIVAL_DATE` DATE NOT NULL,
-        `STATUS` VARCHAR(10) NOT NULL,
-        `LOCATION_ID` INT UNSIGNED DEFAULT NULL,
-        `USER_ID` INT UNSIGNED NOT NULL,
-        PRIMARY KEY (`PARCEL_NO`),
-        UNIQUE (`TRACKING_NO`),
-        FOREIGN KEY (`LOCATION_ID`) REFERENCES `STORAGE_LOCATION`(`LOCATION_ID`),
-        FOREIGN KEY (`USER_ID`) REFERENCES `USER`(`USER_ID`)
-    )",
+    "parcel" => "CREATE TABLE IF NOT EXISTS `parcel` (
+        `parcel_no` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        `tracking_no` VARCHAR(50) NOT NULL,
+        `size` VARCHAR(10) NOT NULL,
+        `colour` VARCHAR(30) DEFAULT NULL,
+        `arrival_date` DATE NOT NULL,
+        `status` VARCHAR(20) NOT NULL,
+        `location_id` INT UNSIGNED DEFAULT NULL,
+        `user_id` INT UNSIGNED NOT NULL,
+        PRIMARY KEY (`parcel_no`),
+        UNIQUE (`tracking_no`),
+        CONSTRAINT `fk_parcel_location` FOREIGN KEY (`location_id`) REFERENCES `storage_location`(`location_id`) ON UPDATE CASCADE ON DELETE SET NULL,
+        CONSTRAINT `fk_parcel_user` FOREIGN KEY (`user_id`) REFERENCES `user`(`user_id`) ON UPDATE CASCADE ON DELETE RESTRICT
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
 
-    "COLLECTION" => "CREATE TABLE IF NOT EXISTS `COLLECTION` (
-        `COLLECTION_ID` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-        `PARCEL_NO` INT UNSIGNED NOT NULL,
-        `USER_ID` INT UNSIGNED NOT NULL,
-        `COLLECTION_DATE` DATETIME NOT NULL,
-        PRIMARY KEY (`COLLECTION_ID`),
-        UNIQUE (`PARCEL_NO`),
-        FOREIGN KEY (`PARCEL_NO`) REFERENCES `PARCEL`(`PARCEL_NO`),
-        FOREIGN KEY (`USER_ID`) REFERENCES `USER`(`USER_ID`)
-    )",
+    "collection" => "CREATE TABLE IF NOT EXISTS `collection` (
+        `collection_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        `parcel_no` INT UNSIGNED NOT NULL,
+        `user_id` INT UNSIGNED NOT NULL,
+        `collection_date` DATETIME NOT NULL,
+        PRIMARY KEY (`collection_id`),
+        UNIQUE (`parcel_no`),
+        CONSTRAINT `fk_collection_parcel` FOREIGN KEY (`parcel_no`) REFERENCES `parcel`(`parcel_no`) ON UPDATE CASCADE ON DELETE RESTRICT,
+        CONSTRAINT `fk_collection_user` FOREIGN KEY (`user_id`) REFERENCES `user`(`user_id`) ON UPDATE CASCADE ON DELETE RESTRICT
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
 
-    "PAYMENT" => "CREATE TABLE IF NOT EXISTS `PAYMENT` (
-        `PAYMENT_ID` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-        `PARCEL_NO` INT UNSIGNED NOT NULL,
-        `USER_ID` INT UNSIGNED NOT NULL,
-        `STATUS` VARCHAR(10) NOT NULL DEFAULT 'Unpaid',
-        `AMOUNT` DECIMAL(5,2) NOT NULL DEFAULT 1.00,
-        `PAYMENT_DATE` DATETIME DEFAULT NULL,
-        PRIMARY KEY (`PAYMENT_ID`),
-        UNIQUE (`PARCEL_NO`),
-        FOREIGN KEY (`PARCEL_NO`) REFERENCES `PARCEL`(`PARCEL_NO`),
-        FOREIGN KEY (`USER_ID`) REFERENCES `USER`(`USER_ID`)
-    )",
+    "payment" => "CREATE TABLE IF NOT EXISTS `payment` (
+        `payment_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        `parcel_no` INT UNSIGNED NOT NULL,
+        `user_id` INT UNSIGNED NOT NULL,
+        `status` VARCHAR(10) NOT NULL DEFAULT 'Unpaid',
+        `amount` DECIMAL(5,2) NOT NULL DEFAULT 1.00,
+        `payment_date` DATETIME DEFAULT NULL,
+        PRIMARY KEY (`payment_id`),
+        UNIQUE (`parcel_no`),
+        CONSTRAINT `fk_payment_parcel` FOREIGN KEY (`parcel_no`) REFERENCES `parcel`(`parcel_no`) ON UPDATE CASCADE ON DELETE RESTRICT,
+        CONSTRAINT `fk_payment_user` FOREIGN KEY (`user_id`) REFERENCES `user`(`user_id`) ON UPDATE CASCADE ON DELETE RESTRICT
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
 
-    "PASSWORD_RESET" => "CREATE TABLE IF NOT EXISTS `PASSWORD_RESET` (
-        `RESET_ID` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-        `USER_ID` INT UNSIGNED NOT NULL,
-        `TOKEN` VARCHAR(255) NOT NULL,
-        `DATE_REQUEST` DATETIME NOT NULL,
-        `DATE_EXPIRE` DATETIME NOT NULL,
-        `USED_TOKEN` TINYINT(1) NOT NULL DEFAULT 0,
-        PRIMARY KEY (`RESET_ID`),
-        UNIQUE (`TOKEN`),
-        FOREIGN KEY (`USER_ID`) REFERENCES `USER`(`USER_ID`)
-    )",
+    "password_reset" => "CREATE TABLE IF NOT EXISTS `password_reset` (
+        `reset_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        `user_id` INT UNSIGNED NOT NULL,
+        `token` VARCHAR(255) NOT NULL,
+        `date_request` DATETIME NOT NULL,
+        `date_expire` DATETIME NOT NULL,
+        `used_token` TINYINT(1) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`reset_id`),
+        UNIQUE (`token`),
+        CONSTRAINT `fk_reset_user` FOREIGN KEY (`user_id`) REFERENCES `user`(`user_id`) ON UPDATE CASCADE ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
 
-    "AUDIT_LOG" => "CREATE TABLE IF NOT EXISTS `AUDIT_LOG` (
-        `LOG_ID` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-        `USER_ID` INT UNSIGNED DEFAULT NULL,
-        `ACTION` VARCHAR(20) DEFAULT NULL,
-        `DESCRIPTION` VARCHAR(255) NOT NULL,
-        `DATE_RECORDED` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        PRIMARY KEY (`LOG_ID`),
-        FOREIGN KEY (`USER_ID`) REFERENCES `USER`(`USER_ID`)
-    )"
+    "audit_log" => "CREATE TABLE IF NOT EXISTS `audit_log` (
+        `log_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        `user_id` INT UNSIGNED DEFAULT NULL,
+        `action` VARCHAR(40) DEFAULT NULL,
+        `description` VARCHAR(255) NOT NULL,
+        `date_recorded` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (`log_id`),
+        CONSTRAINT `fk_audit_user` FOREIGN KEY (`user_id`) REFERENCES `user`(`user_id`) ON UPDATE CASCADE ON DELETE SET NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
 ];
 
 foreach ($tables as $name => $query) {
