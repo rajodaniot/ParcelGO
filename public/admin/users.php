@@ -1,6 +1,7 @@
 <?php require_once __DIR__ . '/../../app/config/app.php';
 $page = 'users';
 $title = 'User List';
+$css = ['admin.css'];
 ?>
 
 <!DOCTYPE html>

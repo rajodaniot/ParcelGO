@@ -1,6 +1,7 @@
 <?php require_once __DIR__ . '/../../../app/config/app.php';
 $page = 'admin_roles';
 $title = 'Admin-Roles';
+$css = ['admin.css'];
 ?>
 
 <!DOCTYPE html>
