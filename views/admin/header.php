@@ -33,9 +33,9 @@ $inSettings = isset($settingsPages[$page]);
         <details class="dd">
           <summary>Parcel <span class="chev">&#9660;</span></summary>
           <div class="dd-menu">
-            <a href="<?= $A ?>parcels/register.php">Register Parcel</a>
-            <a href="<?= $A ?>parcels/list.php">Parcel List</a>
-            <a href="<?= $A ?>parcels/collection.php">Parcel Collection</a>
+            <a href="<?= $A ?>register.php">Register Parcel</a>
+            <a href="<?= $A ?>list.php">Parcel List</a>
+            <a href="<?= $A ?>collection.php">Parcel Collection</a>
           </div>
         </details>
       </li>

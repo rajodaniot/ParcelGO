@@ -68,8 +68,8 @@ $css = ['admin.css', 'dashboard.css'];
 
  
   <div class="register">
-    <a class="register-label" href="parcels/register.php">Register Parcel</a>
-    <a class="register-btn" href="parcels/register.php" aria-label="Register Parcel">
+    <a class="register-label" href="register.php">Register Parcel</a>
+    <a class="register-btn" href="register.php" aria-label="Register Parcel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
     </a>
   </div>
