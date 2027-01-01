@@ -274,3 +274,9 @@ main.page.dashboard {
   }
 }
 
+/* ===== Dark mode ===== */
+html.dark .pie.is-empty { background:var(--d-ctrl); }
+html.dark .pill { background:var(--d-ctrl); color:var(--d-text); }
+html.dark .user-count, html.dark .yesterday { color:var(--d-link); }
+html.dark .report-btn, html.dark .register-tile-label { background:var(--d-btn); }
+html.dark .register-tile-plus { background:var(--d-ctrl); }
