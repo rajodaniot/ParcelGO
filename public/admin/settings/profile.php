@@ -1,4 +1,16 @@
 <?php require_once __DIR__ . '/../../../app/config/app.php';
+require_once __DIR__ . '/../../../app/config/db.php';   // gives $conn
+if (session_status() === PHP_SESSION_NONE) session_start();
+
+// TEMPORARY: uses user 1 until login is ready. Then redirect to login instead.
+$userId = $_SESSION['user_id'] ?? 1;
+
+$stmt = $conn->prepare('SELECT user_id, fullname, phone_no, email, role, photo FROM user WHERE user_id = ?');
+$stmt->bind_param('i', $userId);
+$stmt->execute();
+$profile = $stmt->get_result()->fetch_assoc();
+if (!$profile) die('User not found. Add a user in phpMyAdmin first.');
+
 $page = 'profile';
 $title = 'Profile';
 $css = ['admin.css'];
@@ -22,16 +34,25 @@ $css = ['admin.css'];
   </aside>
   <main class="content">
     <div class="profile">
-      <div class="avatar" aria-hidden="true">&#128100;</div>
-      <a href="#" class="photo-link">Change profile photo</a>
-      <label class="field"><input type="text" placeholder="User ID" aria-label="User ID"><span aria-hidden="true">&#128100;</span></label>
-      <label class="field"><input type="text" placeholder="Full Name" aria-label="Full Name"><span aria-hidden="true">&#129706;</span></label>
-      <label class="field"><input type="tel" placeholder="Phone Number" aria-label="Phone Number"><span aria-hidden="true">&#128222;</span></label>
-      <label class="field"><input type="email" placeholder="Email" aria-label="Email"><span aria-hidden="true">&#9993;</span></label>
-      <label class="field"><input type="password" placeholder="Change Password" aria-label="Change Password"><span aria-hidden="true">&#128274;</span></label>
+      <?php if ($profile['photo']): ?>
+        <img src="<?= BASE_URL ?>/assets/img/profiles/<?= e($profile['photo']) ?>" alt="Profile photo" style="width:130px;height:130px;border-radius:50%;object-fit:cover">
+      <?php else: ?>
+        <div class="avatar" aria-hidden="true">&#128100;</div>
+      <?php endif; ?>
+      <h2><?= e($profile['fullname']) ?></h2>
+      <p><?= e($profile['role']) ?></p>
+      <?php if (isset($_GET['saved'])): ?><p role="status">Profile saved.</p><?php endif; ?>
+
+      <label class="field"><input type="text" value="User ID: <?= e($profile['user_id']) ?>" aria-label="User ID" readonly></label>
+      <label class="field"><input type="text" value="<?= e($profile['fullname']) ?>" aria-label="Full Name" readonly></label>
+      <label class="field"><input type="text" value="<?= e($profile['phone_no']) ?>" aria-label="Phone Number" readonly></label>
+      <label class="field"><input type="text" value="<?= e($profile['email']) ?>" aria-label="Email" readonly></label>
+
+      <a class="btn-export" href="profile_edit.php" style="display:inline-block;margin-top:18px;text-decoration:none">Edit Profile</a>
     </div>
   </main>
 </div>
-  <?php require_once ROOT . '/views/admin/footer.php';?>
+
+<?php require_once ROOT . '/views/admin/footer.php';?>
 </body>
 </html>
