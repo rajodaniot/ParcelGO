@@ -31,10 +31,6 @@ $css = ['admin.css'];
       <h3>Appearance</h3>
       <select id="theme" aria-label="Appearance"><option>Light Mode</option><option>Dark Mode</option></select>
     </div>
-    <div class="card">
-      <div class="row"><h3>Data Export</h3><button class="btn-export" id="export">&#11015; EXPORT</button></div>
-      <div class="row"><h3>Backup Data</h3><button class="btn-icon" id="backup" aria-label="Backup data">&#9729;</button></div>
-    </div>
   </main>
 </div>
 

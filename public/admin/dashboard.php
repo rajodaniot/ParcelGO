@@ -17,14 +17,19 @@ $css = ['admin.css', 'dashboard.css'];
 <main class="page dashboard">
   <h1 class="dash-title">DASHBOARD</h1>
 
-  
-  <section class="card stats-list" aria-label="Parcel counts">
-    <div class="stat"><span class="stat-label">PARCEL COUNT:</span><span class="stat-value" id="count-total">0</span></div>
-    <div class="stat"><span class="stat-label">TODAY:</span><span class="stat-value" id="count-today">0</span></div>
-    <div class="stat"><span class="stat-label">THIS WEEK:</span><span class="stat-value" id="count-week">0</span></div>
-    <div class="stat"><span class="stat-label">THIS MONTH:</span><span class="stat-value" id="count-month">0</span></div>
+  //Pie chart: users by role //
+  <section class="card chart-card pie-card" aria-labelledby="pie-title">
+    <h3 id="pie-title">MONTHLY STATISTICS</h3>
+    <div class="pie-wrap">
+      <div class="pie is-empty" style="--admin:4%; --student:67%" role="img" aria-label="Pie chart of users by role: students, staff and admin"></div>
+      <span class="pill staff">Staff = 0</span>
+      <span class="pill admin">Admin = 0</span>
+      <span class="pill student">Student = 0</span>
+      <p class="user-count">USER COUNT :0</p>
+    </div>
   </section>
 
+  //bar chart: parcels per month
   <section class="card chart-card bar-card" aria-labelledby="bar-title">
     <h3 id="bar-title">MONTHLY STATISTICS</h3>
     <svg class="bar-chart" viewBox="0 0 300 190" role="img" aria-label="Bar chart of parcels per month, June to October">
@@ -47,34 +52,40 @@ $css = ['admin.css', 'dashboard.css'];
     </svg>
   </section>
 
- 
-  <section class="card chart-card pie-card" aria-labelledby="pie-title">
-    <h3 id="pie-title">MONTHLY STATISTICS</h3>
-    <div class="pie-wrap">
-      <div class="pie is-empty" style="--admin:4%; --student:67%" role="img" aria-label="Pie chart of users by role: students, staff and admin"></div>
-      <span class="pill staff">Staff = 0</span>
-      <span class="pill admin">Admin = 0</span>
-      <span class="pill student">Student = 0</span>
-      <p class="user-count">USER COUNT :0</p>
-    </div>
-  </section>
+  //Right column: Collected Today + Generate Report
+  <div class="side-cards">
+    <section class="card collected" aria-label="Collected today">
+      <h3>COLLECTED TODAY</h3>
+      <p class="big" id="collected-today">0</p>
+      <p class="yesterday">Yesterday : <span id="collected-yesterday">0</span></p>
+    </section>
 
-  
-  <section class="card collected" aria-label="Collected today">
-    <h3>COLLECTED TODAY</h3>
-    <p class="big" id="collected-today">0</p>
-    <p class="yesterday">Yesterday : <span id="collected-yesterday">0</span></p>
-  </section>
-
- 
-  <div class="register">
-    <a class="register-label" href="register.php">Register Parcel</a>
-    <a class="register-btn" href="register.php" aria-label="Register Parcel">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
-    </a>
+    <section class="card report" aria-label="Generate report">
+      <h3>GENERATE<br>REPORT</h3>
+      
+      <button type="button" class="report-btn" id="export-report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        EXPORT
+      </button>
+    </section>
   </div>
-</main>
 
+  // Count cards //
+  <div class="counts" aria-label="Parcel counts">
+    <section class="card count-card"><h3>PARCEL COUNT</h3><p class="count-num" id="count-total">0</p></section>
+    <section class="card count-card"><h3>TODAY</h3><p class="count-num" id="count-today">0</p></section>
+    <section class="card count-card"><h3>THIS WEEK</h3><p class="count-num" id="count-week">0</p></section>
+    <section class="card count-card"><h3>THIS MONTH</h3><p class="count-num" id="count-month">0</p></section>
+  </div>
+
+  // Register Parcel shortcut //
+  <a class="register-tile" href="register.php" aria-label="Register Parcel">
+    <span class="register-tile-label">REGISTER PARCEL</span>
+    <span class="register-tile-plus">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+    </span>
+  </a>
+</main>
 
 <?php require_once ROOT . '/views/admin/footer.php';?>
 
