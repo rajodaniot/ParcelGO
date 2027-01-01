@@ -17,7 +17,7 @@ $css = ['admin.css', 'dashboard.css'];
 <main class="page dashboard">
   <h1 class="dash-title">DASHBOARD</h1>
 
-  //Pie chart: users by role //
+  <!-- //Pie chart: users by role // -->
   <section class="card chart-card pie-card" aria-labelledby="pie-title">
     <h3 id="pie-title">MONTHLY STATISTICS</h3>
     <div class="pie-wrap">
@@ -29,7 +29,7 @@ $css = ['admin.css', 'dashboard.css'];
     </div>
   </section>
 
-  //bar chart: parcels per month
+  <!-- //bar chart: parcels per month -->
   <section class="card chart-card bar-card" aria-labelledby="bar-title">
     <h3 id="bar-title">MONTHLY STATISTICS</h3>
     <svg class="bar-chart" viewBox="0 0 300 190" role="img" aria-label="Bar chart of parcels per month, June to October">
@@ -52,7 +52,7 @@ $css = ['admin.css', 'dashboard.css'];
     </svg>
   </section>
 
-  //Right column: Collected Today + Generate Report
+  <!-- //Right column: Collected Today + Generate Report -->
   <div class="side-cards">
     <section class="card collected" aria-label="Collected today">
       <h3>COLLECTED TODAY</h3>
@@ -70,7 +70,7 @@ $css = ['admin.css', 'dashboard.css'];
     </section>
   </div>
 
-  // Count cards //
+  <!-- // Count cards // -->
   <div class="counts" aria-label="Parcel counts">
     <section class="card count-card"><h3>PARCEL COUNT</h3><p class="count-num" id="count-total">0</p></section>
     <section class="card count-card"><h3>TODAY</h3><p class="count-num" id="count-today">0</p></section>
@@ -78,7 +78,7 @@ $css = ['admin.css', 'dashboard.css'];
     <section class="card count-card"><h3>THIS MONTH</h3><p class="count-num" id="count-month">0</p></section>
   </div>
 
-  // Register Parcel shortcut //
+  <!-- // Register Parcel shortcut // -->
   <a class="register-tile" href="register.php" aria-label="Register Parcel">
     <span class="register-tile-label">REGISTER PARCEL</span>
     <span class="register-tile-plus">
