@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../../app/config/app.php';
+
 $page = $page ?? '';
 $A = BASE_URL . '/public/admin/';
 $home = $A . 'dashboard.php';   
