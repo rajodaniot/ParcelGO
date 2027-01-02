@@ -1,5 +1,5 @@
 <?php
-define('DB_HOST', 'localhost');
+define('DB_HOST', 'localhost:3307');
 
 define('DB_NAME', 'parcelgo_db');
 
