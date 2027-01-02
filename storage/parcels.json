@@ -1,0 +1,47 @@
+[
+    {
+        "id": 1,
+        "package_no": "P0001",
+        "tracking_no": "68012364798335",
+        "recipient_name": "Siti Aisyah",
+        "collector_id": "D012345678",
+        "arrival_date": "2027-01-01",
+        "shelf_no": "4",
+        "layer_no": "A",
+        "size": "S",
+        "color": "#41346f",
+        "swatch": "#41346f",
+        "status": "COLLECTED",
+        "collected_at": "2027-01-02 16:36:11"
+    },
+    {
+        "id": 3,
+        "package_no": "P0003",
+        "tracking_no": "68012364798365",
+        "recipient_name": "Nur Farah",
+        "collector_id": "D012345687",
+        "arrival_date": "2027-01-01",
+        "shelf_no": "6",
+        "layer_no": "B",
+        "size": "S",
+        "color": "#41346f",
+        "swatch": "#41346f",
+        "status": "COLLECTED",
+        "collected_at": "2027-01-02 20:45:29"
+    },
+    {
+        "id": 4,
+        "package_no": "P0004",
+        "tracking_no": "680123646789",
+        "recipient_name": "Amir",
+        "collector_id": "D012345600",
+        "arrival_date": "2027-01-01",
+        "shelf_no": "6",
+        "layer_no": "D",
+        "size": "S",
+        "color": "#41346f",
+        "swatch": "#41346f",
+        "status": "COLLECTED",
+        "collected_at": "2027-01-02 20:53:06"
+    }
+]
