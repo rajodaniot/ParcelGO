@@ -1,8 +1,28 @@
 <?php
+
 session_start();
 
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-require_once __DIR__ . '/../app/config/db.php';
+$usersFile = __DIR__ . '/../storage/users.json';
+
+function load_users(string $path): array {
+    if (!file_exists($path)) {
+        return [];
+    }
+    $decoded = json_decode((string)file_get_contents($path), true);
+    return is_array($decoded) ? $decoded : [];
+}
+
+function save_users(string $path, array $users): void {
+    $dir = dirname($path);
+    if (!is_dir($dir)) {
+        mkdir($dir, 0777, true);
+    }
+    file_put_contents(
+        $path,
+        json_encode($users, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+        LOCK_EX
+    );
+}
 
 $errorMsg = '';
 $old = [
@@ -26,71 +46,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
     $old['role']      = trim((string)($_POST['role'] ?? 'student'));
     $adminKey         = (string)($_POST['admin_key'] ?? '');
 
+    // Tukar nilai ini mengikut konfigurasi projek kamu jika perlu
     $expectedAdminKey = 'PARCELGO_ADMIN_2026';
 
-    if (
-        $old['username'] === '' || $password === '' ||
-        $old['fullname'] === '' || $old['phone'] === '' ||
-        $old['email'] === '' || $old['gender'] === ''
-    ) {
+    if ($old['username'] === '' || $password === '' || $old['fullname'] === '' || $old['phone'] === '' || $old['email'] === '' || $old['gender'] === '') {
         $errorMsg = 'Please fill in all required fields.';
-    } elseif (
-        $old['role'] === 'admin' &&
-        !hash_equals($expectedAdminKey, $adminKey)
-    ) {
+    } elseif ($old['role'] === 'admin' && !hash_equals($expectedAdminKey, $adminKey)) {
         $errorMsg = 'Invalid Admin Key for Hub Admin registration.';
     } else {
-        $username = $old['username'];
-        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-        $fullname = $old['fullname'];
-        $matricStaffId = $old['matric_no'] !== '' ? $old['matric_no'] : null;
-        $phone = $old['phone'];
-        $email = $old['email'];
-        $gender = $old['gender'];
-        $role = in_array($old['role'], ['student', 'staff', 'admin'], true)
-            ? $old['role']
-            : 'student';
+        $users = load_users($usersFile);
+        $exists = false;
+        foreach ($users as $u) {
+            if (strcasecmp((string)($u['username'] ?? ''), $old['username']) === 0) {
+                $exists = true;
+                break;
+            }
+        }
 
-        $stmt = null;
-
-        try {
-            $stmt = mysqli_prepare(
-                $conn,
-                'INSERT INTO `user`
-                    (username, password, fullname, matric_staff_id, phone_no, email, gender, role)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-            );
-
-            mysqli_stmt_bind_param(
-                $stmt,
-                'ssssssss',
-                $username,
-                $hashedPassword,
-                $fullname,
-                $matricStaffId,
-                $phone,
-                $email,
-                $gender,
-                $role
-            );
-
-            mysqli_stmt_execute($stmt);
-            mysqli_stmt_close($stmt);
+        if ($exists) {
+            $errorMsg = 'Username is already taken. Please choose another.';
+        } else {
+            $users[] = [
+                'id'         => count($users) + 1,
+                'username'   => $old['username'],
+                'password'   => password_hash($password, PASSWORD_DEFAULT),
+                'fullname'   => $old['fullname'],
+                'matric_no'  => $old['matric_no'],
+                'phone'      => $old['phone'],
+                'email'      => $old['email'],
+                'gender'     => $old['gender'],
+                'role'       => in_array($old['role'], ['student', 'staff', 'admin'], true) ? $old['role'] : 'student',
+                'created_at' => date('Y-m-d H:i:s'),
+            ];
+            save_users($usersFile, $users);
 
             $_SESSION['flash_success'] = 'Account created! Please sign in.';
             header('Location: signin.php');
             exit;
-        } catch (mysqli_sql_exception $e) {
-            if ($stmt instanceof mysqli_stmt) {
-                mysqli_stmt_close($stmt);
-            }
-
-            if ((int)$e->getCode() === 1062) {
-                $errorMsg = 'Username, email, or matric number is already registered.';
-            } else {
-                error_log('Account registration failed: ' . $e->getMessage());
-                $errorMsg = 'Unable to create the account right now.';
-            }
         }
     }
 }
@@ -109,7 +101,7 @@ $copyrightYear = date('Y');
 
     <header class="navbar">
         <a href="index.php" class="postuah-logo" aria-label="POS TUAH Home">
-            <img src="../image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+            <img src="../assets/img/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
             <span class="brand-logo-text">
                 <span class="brand-logo-name">PARCEL<span class="brand-logo-go">GO</span></span>
                 <span class="brand-logo-tagline">CAMPUS PARCEL SYSTEM</span>
@@ -209,8 +201,74 @@ $copyrightYear = date('Y');
 
     <button type="button" class="chatbot-btn" title="Help">&#127911;</button>
 
-    
-    <?php
-    include "../views/user/footer.php"; ?>
+    <footer class="footer">
+        <img src="../assets/img/footer.jpg" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.php" class="postuah-logo footer-brand-logo" aria-label="POS TUAH Home">
+                    <img src="../assets/img/footer.jpg" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+                    <span class="brand-logo-text">
+                        <span class="brand-logo-name footer-logo-name">PARCEL<span class="brand-logo-go">GO</span></span>
+                        <span class="brand-logo-tagline">CAMPUS PARCEL SYSTEM</span>
+                    </span>
+                </a>
+                <p class="footer-desc">
+                    Smart Campus Parcel Tracking &amp; Management System. Track your deliveries easily and securely.
+                </p>
+                <p id="visits" class="footer-visits"></p>
+            </div>
+
+            <div class="map-container">
+                <h4>&#128205; Our location: Pusat Persatuan Pelajar, UTeM</h4>
+                <iframe
+                    title="Map showing the location of Pusat Persatuan Pelajar, UTeM"
+                    class="footer-map"
+                    loading="lazy"
+                    src="https://www.openstreetmap.org/export/embed?bbox=102.31719732284547%2C2.3090704759438596%2C102.32064664363863%2C2.3111367784498515&amp;layer=mapnik&amp;marker=2.3101050218366495%2C102.31892198324203">
+                </iframe>
+                <p class="map-address">
+                    Universiti Teknikal Malaysia Melaka,<br>
+                    Pusat Persatuan Pelajar UTeM ,<br>
+                    Hang Tuah Jaya, 76100 Durian Tunggal, Melaka.
+                </p>
+                <a
+                    target="_blank"
+                    rel="noopener"
+                    class="map-link"
+                    href="https://www.openstreetmap.org/?mlat=2.310105&amp;mlon=102.318922#map=19/2.310104/102.318922">
+                    View larger map &rarr;
+                </a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>&#128338; Latest Operating Hours</h3>
+                <ul class="footer-list">
+                    <li>Monday – Friday: 9:00 AM – 9:00 PM</li>
+                    <li>Saturday &amp; Sunday: 2:00 PM – 6:00 PM</li>
+                    <li>Public Holidays / University Holidays: Closed</li>
+                </ul>
+
+                <h3 class="footer-subheading">&#128179; Service Charge</h3>
+                <ul class="footer-list">
+                    <li>Only RM1 per parcel (flat rate).</li>
+                    <li>Cashless payment only (DuitNow / eWallet).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <?= htmlspecialchars($copyrightYear) ?> ParcelGO. All rights reserved.</p>
+        </div>
+
+        <script>
+            const visitsEl = document.getElementById("visits");
+            if (visitsEl) {
+                const count = (Number(localStorage.getItem("visitCount")) || 0) + 1;
+                localStorage.setItem("visitCount", count);
+                visitsEl.textContent = "You have opened this page " + count + " time(s) in this browser.";
+            }
+        </script>
+    </footer>
 </body>
 </html>

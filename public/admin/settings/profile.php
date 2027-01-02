@@ -13,7 +13,7 @@ if (!$profile) die('User not found. Add a user in phpMyAdmin first.');
 
 $page = 'profile';
 $title = 'Profile';
-$css = ['admin.css'];
+$css = ['admin.css', 'profile.css'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -31,24 +31,40 @@ $css = ['admin.css'];
       <a class="sb" href="admin_roles.php">Admin &amp; Role</a>
       <a class="sb" href="audit_log.php">Audit Log</a>
       <a class="sb" href="general.php">General Settings</a>
+      <a class="sb sb-logout" href="../../logout.php"><strong>Logout</strong></a>
   </aside>
   <main class="content">
     <div class="profile">
       <?php if ($profile['photo']): ?>
-        <img src="<?= BASE_URL ?>/assets/img/profiles/<?= e($profile['photo']) ?>" alt="Profile photo" style="width:130px;height:130px;border-radius:50%;object-fit:cover">
+        <img class="profile-photo" src="<?= BASE_URL ?>/assets/img/profiles/<?= e($profile['photo']) ?>" alt="Profile photo">
       <?php else: ?>
         <div class="avatar" aria-hidden="true">&#128100;</div>
       <?php endif; ?>
-      <h2><?= e($profile['fullname']) ?></h2>
-      <p><?= e($profile['role']) ?></p>
-      <?php if (isset($_GET['saved'])): ?><p role="status">Profile saved.</p><?php endif; ?>
+      <h2 class="profile-name"><?= e($profile['fullname']) ?></h2>
+      <p class="profile-role"><?= e($profile['role']) ?></p>
+      <?php if (isset($_GET['saved'])): ?><p class="profile-notice" role="status">Profile saved.</p><?php endif; ?>
 
-      <label class="field"><input type="text" value="User ID: <?= e($profile['user_id']) ?>" aria-label="User ID" readonly></label>
-      <label class="field"><input type="text" value="<?= e($profile['fullname']) ?>" aria-label="Full Name" readonly></label>
-      <label class="field"><input type="text" value="<?= e($profile['phone_no']) ?>" aria-label="Phone Number" readonly></label>
-      <label class="field"><input type="text" value="<?= e($profile['email']) ?>" aria-label="Email" readonly></label>
+      <!-- Each box: the value on the left, the label + icon at the right end of the box -->
+      <div class="pg-fields">
+        <label class="pg-field">
+          <span class="pg-field-label">&#127380; User ID</span>
+          <input type="text" value="<?= e($profile['user_id']) ?>" readonly>
+        </label>
+        <label class="pg-field">
+          <span class="pg-field-label">&#128100; Full Name</span>
+          <input type="text" value="<?= e($profile['fullname']) ?>" readonly>
+        </label>
+        <label class="pg-field">
+          <span class="pg-field-label">&#128222; Phone Number</span>
+          <input type="text" value="<?= e($profile['phone_no']) ?>" readonly>
+         </label>
+        <label class="pg-field">
+          <span class="pg-field-label">&#9993; Email</span>
+          <input type="text" value="<?= e($profile['email']) ?>" readonly>
+        </label>
+      </div>
 
-      <a class="btn-export" href="profile_edit.php" style="display:inline-block;margin-top:18px;text-decoration:none">Edit Profile</a>
+      <a class="pg-edit-btn" href="profile_edit.php">Edit Profile</a>
     </div>
   </main>
 </div>

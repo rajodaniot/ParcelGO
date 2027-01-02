@@ -1,0 +1,205 @@
+/* Profile page only. Load it after admin.css */
+
+.profile {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.profile .avatar {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 10px;
+  font-size: 58px;
+}
+
+.profile-photo {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.profile-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.profile-role {
+  font-size: 1rem;
+  margin: 2px 0 22px;
+  opacity: 0.85;
+}
+
+.profile-notice {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ===== Boxes: medium size, label + icon at the right end ===== */
+.pg-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pg-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 20px;
+  background: #f8fafc;
+  border: 1.5px solid #a7b0d4;
+  border-radius: 16px;
+  text-align: left;
+  cursor: default;
+}
+
+.pg-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: inherit;
+}
+
+.pg-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5b6594;
+}
+
+.pg-field-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* ===== Edit Profile button ===== */
+.profile button.btn-export {
+  padding: 12px 48px;
+  font-size: 16px;
+  border-radius: 999px;
+}
+
+.pg-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 13px 34px;
+  background: #5b7bef;
+  color: #fff;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(91, 123, 239, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pg-edit-btn:hover {
+  background: #4a6ad8;
+  transform: translateY(-1px);
+}
+
+/* ===== Logout button in the sidebar ===== */
+.sb-logout {
+  background: #c63b3b;
+  color: #fff;
+  border: 1px solid #b62727;
+}
+
+.sb-logout:hover {
+  background: #b02f2f;
+}
+
+@media (max-width: 768px) {
+  .pg-field {
+    height: 52px;
+    padding: 0 14px;
+  }
+
+  .pg-field-label {
+    font-size: 0.78rem;
+  }
+}
+
+/* ===== Dark mode ===== */
+html.dark .pg-field {
+  background: var(--d-card);
+  border-color: var(--d-edge);
+}
+
+html.dark .pg-field-label {
+  color: var(--d-link);
+}
+
+html.dark .pg-edit-btn {
+  background: var(--d-btn);
+  box-shadow: none;
+}
+
+html.dark .profile-notice {
+  background: #1f3b2b;
+  color: #b7f0c8;
+}
+
+/* label atas kotak */
+.profile .pg-fields .pg-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+}
+
+.profile .pg-field .pg-field-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profile .pg-field input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cfd6ee;
+  border-radius: 12px;
+  background: #fff;
+  color: #1b2440;
+  font: inherit;
+}
+
+.side .sb.sb-logout {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.side .sb.sb-logout:hover {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}

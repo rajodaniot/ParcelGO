@@ -40,7 +40,7 @@ $copyrightYear = date('Y');
 
     <header class="navbar">
         <a href="index.php" class="postuah-logo" aria-label="POS TUAH Home">
-            <img src="../image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+            <img src="../assets/img/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
             <span class="brand-logo-text">
                 <span class="brand-logo-name">PARCEL<span class="brand-logo-go">GO</span></span>
                 <span class="brand-logo-tagline">CAMPUS PARCEL SYSTEM</span>
@@ -58,7 +58,7 @@ $copyrightYear = date('Y');
 
     <main class="hero-section">
         <div class="top-right-auth">
-            <a href="signin.php" class="sign-in-top">Sign In</a>
+            <a href="signin.html" class="sign-in-top">Sign In</a>
         </div>
 
         <section id="track-section" class="hero-content">
@@ -108,7 +108,7 @@ $copyrightYear = date('Y');
     <button type="button" class="chatbot-btn" title="Help">&#127911;</button>
 
     <footer class="footer">
-        <img src="../image/footer.jpg" alt="" class="footer-bg-img">
+        <img src="../assets/img/footer.jpg" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
 
         <div class="footer-container">
             <div class="footer-brand">
@@ -173,7 +173,7 @@ $copyrightYear = date('Y');
             if (registerForm) {
                 registerForm.addEventListener("submit", function(e) {
                     e.preventDefault();
-                    window.location.href = "signin.html";
+                    window.location.href = "signin.php";
                 });
             }
         </script>

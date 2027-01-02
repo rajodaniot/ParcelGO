@@ -1,77 +1,56 @@
 <?php
 session_start();
 
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-require_once __DIR__ . '/../app/config/db.php';
-
+$usersFile = __DIR__ . '/../storage/users.json';
 $errorMsg = '';
 $successMsg = '';
-$rawReturnTo = $_GET['return'] ?? $_POST['return'] ?? '';
-$returnTo = is_string($rawReturnTo)
-    && preg_match('/^admin\/details\.php\?id=[1-9][0-9]*&edit=1$/D', $rawReturnTo)
-    ? $rawReturnTo
-    : '';
 
 if (!empty($_SESSION['flash_success'])) {
     $successMsg = (string)$_SESSION['flash_success'];
     unset($_SESSION['flash_success']);
 }
 
-if (!empty($_SESSION['flash_error'])) {
-    $errorMsg = (string)$_SESSION['flash_error'];
-    unset($_SESSION['flash_error']);
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     $username = trim((string)($_POST['username'] ?? ''));
     $password = (string)($_POST['password'] ?? '');
-    $stmt = null;
 
-    try {
-        $stmt = $conn->prepare(
-            'SELECT user_id, username, password, fullname, role
-             FROM `user`
-             WHERE username = ?
-             LIMIT 1'
-        );
-        $stmt->bind_param('s', $username);
-        $stmt->execute();
-
-        $matchedUser = $stmt->get_result()->fetch_assoc() ?: null;
-        $stmt->close();
-
-        if ($matchedUser && password_verify($password, $matchedUser['password'])) {
-            session_regenerate_id(true);
-
-            $_SESSION['user_id'] = (int)$matchedUser['user_id'];
-            $_SESSION['user'] = [
-                'id'       => (int)$matchedUser['user_id'],
-                'username' => $matchedUser['username'],
-                'fullname' => $matchedUser['fullname'],
-                'role'     => $matchedUser['role'],
-            ];
-
-            if ($matchedUser['role'] === 'admin') {
-                header('Location: ' . ($returnTo !== '' ? $returnTo : 'admin/dashboard.php'));
-            } else {
-                header('Location: user/homepageUser.php');
-            }
-            exit;
+    $users = [];
+    if (file_exists($usersFile)) {
+        $decoded = json_decode((string)file_get_contents($usersFile), true);
+        if (is_array($decoded)) {
+            $users = $decoded;
         }
-
-        $errorMsg = 'Invalid username or password.';
-    } catch (mysqli_sql_exception $e) {
-        if ($stmt instanceof mysqli_stmt) {
-            $stmt->close();
-        }
-
-        error_log('Sign-in failed: ' . $e->getMessage());
-        $errorMsg = 'Unable to sign in right now.';
     }
+
+    $matchedUser = null;
+    foreach ($users as $u) {
+        if (strcasecmp((string)($u['username'] ?? ''), $username) === 0) {
+            $matchedUser = $u;
+            break;
+        }
+    }
+
+    if ($matchedUser && password_verify($password, (string)($matchedUser['password'] ?? ''))) {
+        session_regenerate_id(true);
+        $_SESSION['user'] = [
+            'id'       => $matchedUser['id'] ?? null,
+            'username' => $matchedUser['username'] ?? $username,
+            'fullname' => $matchedUser['fullname'] ?? $username,
+            'role'     => $matchedUser['role'] ?? 'student',
+        ];
+
+        if (($matchedUser['role'] ?? '') === 'admin') {
+            header('Location: admin/list.php');
+        } else {
+            header('Location: index.php');
+        }
+        exit;
+    }
+
+    $errorMsg = 'Invalid username or password.';
 }
 
 $copyrightYear = date('Y');
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -85,7 +64,7 @@ $copyrightYear = date('Y');
 
     <header class="navbar">
         <a href="index.php" class="postuah-logo" aria-label="POS TUAH Home">
-            <img src="../image/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+            <img src="../assets/img/logo.png" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
             <span class="brand-logo-text">
                 <span class="brand-logo-name">PARCEL<span class="brand-logo-go">GO</span></span>
                 <span class="brand-logo-tagline">CAMPUS PARCEL SYSTEM</span>
@@ -114,9 +93,6 @@ $copyrightYear = date('Y');
             <?php endif; ?>
 
             <form action="signin.php" method="POST">
-                <?php if ($returnTo !== ''): ?>
-                    <input type="hidden" name="return" value="<?= htmlspecialchars($returnTo, ENT_QUOTES, 'UTF-8') ?>">
-                <?php endif; ?>
                 <div class="form-group">
                     <label for="username">&#128100; Username:</label>
                     <input
@@ -148,7 +124,68 @@ $copyrightYear = date('Y');
 
     <button type="button" class="chatbot-btn" title="Help">&#127911;</button>
 
-    <?php
-    include "../views/user/footer.php"; ?>
+    <footer class="footer">
+        <img src="../assets/img/footer.jpg" alt="POS TUAH - ParcelGO" class="postuah-logo-img">
+
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.php" class="footer-logo">PARCELGO</a>
+                <p class="footer-desc">
+                    Smart Campus Parcel Tracking &amp; Management System. Track your deliveries easily and securely.
+                </p>
+                <p id="visits" class="footer-visits"></p>
+            </div>
+
+            <div class="map-container">
+                <h4>&#128205; Our location: Pusat Persatuan Pelajar, UTeM</h4>
+                <iframe
+                    title="Map showing the location of Pusat Persatuan Pelajar, UTeM"
+                    class="footer-map"
+                    loading="lazy"
+                    src="https://www.openstreetmap.org/export/embed?bbox=102.31719732284547%2C2.3090704759438596%2C102.32064664363863%2C2.3111367784498515&amp;layer=mapnik&amp;marker=2.3101050218366495%2C102.31892198324203">
+                </iframe>
+                <p class="map-address">
+                    Universiti Teknikal Malaysia Melaka,<br>
+                    Pusat Persatuan Pelajar UTeM ,<br>
+                    Hang Tuah Jaya, 76100 Durian Tunggal, Melaka.
+                </p>
+                <a
+                    target="_blank"
+                    rel="noopener"
+                    class="map-link"
+                    href="https://www.openstreetmap.org/?mlat=2.310105&amp;mlon=102.318922#map=19/2.310104/102.318922">
+                    View larger map &rarr;
+                </a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>&#128338; Latest Operating Hours</h3>
+                <ul class="footer-list">
+                    <li>Monday – Friday: 9:00 AM – 9:00 PM</li>
+                    <li>Saturday &amp; Sunday: 2:00 PM – 6:00 PM</li>
+                    <li>Public Holidays / University Holidays: Closed</li>
+                </ul>
+
+                <h3 class="footer-subheading">&#128179; Service Charge</h3>
+                <ul class="footer-list">
+                    <li>Only RM1 per parcel (flat rate).</li>
+                    <li>Cashless payment only (DuitNow / eWallet).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <?= htmlspecialchars($copyrightYear) ?> ParcelGO. All rights reserved.</p>
+        </div>
+
+        <script>
+            const visitsEl = document.getElementById("visits");
+            if (visitsEl) {
+                const count = (Number(localStorage.getItem("visitCount")) || 0) + 1;
+                localStorage.setItem("visitCount", count);
+                visitsEl.textContent = "You have opened this page " + count + " time(s) in this browser.";
+            }
+        </script>
+    </footer>
 </body>
 </html>

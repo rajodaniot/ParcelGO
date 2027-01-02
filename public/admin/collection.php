@@ -1,127 +1,49 @@
 <?php
-session_start();
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-require_once __DIR__ . '/../../app/config/db.php';
-mysqli_set_charset($conn, 'utf8mb4');
+require_once __DIR__ . '/../../app/config/app.php';
+$page  = 'collection';
+$title = 'Parcel Collection';
+$css   = ['admin.css'];
+require_once ROOT . '/app/modules/parcels.php';
+$parcels = load_parcels($conn);
 
-$csrfToken = (string) ($_SESSION['collection_csrf_token'] ?? '');
-if ($csrfToken === '') {
-    $csrfToken = bin2hex(random_bytes(32));
-    $_SESSION['collection_csrf_token'] = $csrfToken;
-}
-$isAdmin = (string) ($_SESSION['user']['role'] ?? '') === 'admin';
-
-$searched = array_key_exists('q', $_GET);
-$query = trim((string) ($_GET['q'] ?? ''));
-$matches = [];
-$errorMsg = '';
-$noticeMsg = (string) ($_SESSION['collection_notice'] ?? '');
-unset($_SESSION['collection_notice']);
-
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    if (!$isAdmin) {
-        header('Location: ../signin.php');
-        exit;
-    }
-
-    $query = trim((string) ($_POST['q'] ?? ''));
-    $searched = true;
-    $postedToken = (string) ($_POST['csrf_token'] ?? '');
-    $postedParcelNo = $_POST['parcel_no'] ?? '';
-    $parcelNo = filter_var(
-        is_scalar($postedParcelNo) ? (string) $postedParcelNo : '',
-        FILTER_VALIDATE_INT,
-        ['options' => ['min_range' => 1]]
-    );
-
-    if (!hash_equals($csrfToken, $postedToken)) {
-        $errorMsg = 'Your request could not be verified. Please search again.';
-    } elseif ($parcelNo === false) {
-        $errorMsg = 'The selected parcel is invalid.';
-    } else {
-        try {
-            $updateStmt = $conn->prepare(
-                "UPDATE parcel SET status = 'COLLECTED' WHERE parcel_no = ?"
-            );
-            $updateStmt->bind_param('i', $parcelNo);
-            $updateStmt->execute();
-            $wasUpdated = $updateStmt->affected_rows > 0;
-            $updateStmt->close();
-
-            if ($wasUpdated) {
-                $_SESSION['collection_notice'] = 'Parcel marked as collected.';
-            } else {
-                $statusStmt = $conn->prepare('SELECT status FROM parcel WHERE parcel_no = ?');
-                $statusStmt->bind_param('i', $parcelNo);
-                $statusStmt->execute();
-                $parcelStatus = $statusStmt->get_result()->fetch_assoc();
-                $statusStmt->close();
-
-                if ($parcelStatus && strtoupper((string) $parcelStatus['status']) === 'COLLECTED') {
-                    $_SESSION['collection_notice'] = 'This parcel is already marked as collected.';
-                } else {
-                    $errorMsg = 'Parcel not found. Please search again.';
-                }
-            }
-
-            if ($errorMsg === '') {
-                header('Location: collection.php?q=' . rawurlencode($query));
-                exit;
-            }
-        } catch (mysqli_sql_exception $e) {
-            error_log('Parcel collection status update failed: ' . $e->getMessage());
-            $errorMsg = 'Unable to update the parcel status right now.';
-        }
-    }
-}
+$searched = isset($_GET['q']);
+$query    = trim((string)($_GET['q'] ?? ''));
+$matches  = [];
 
 if ($searched && $query !== '') {
-    try {
-        $searchTerm = '%' . $query . '%';
-        $stmt = $conn->prepare(
-            "SELECT
-                p.parcel_no AS item_id,
-                CONCAT('PKG-', LPAD(p.parcel_no, 6, '0')) AS package_no,
-                CONCAT('P', 'PKG-', LPAD(p.parcel_no, 6, '0')) AS display_code,
-                p.tracking_no,
-                p.recipient_name,
-                p.status
-            FROM parcel p
-            WHERE CONCAT('PKG-', LPAD(p.parcel_no, 6, '0')) LIKE ?
-                OR CONCAT('P', 'PKG-', LPAD(p.parcel_no, 6, '0')) LIKE ?
-                OR p.tracking_no LIKE ?
-                OR p.recipient_name LIKE ?
-            ORDER BY p.parcel_no DESC"
-        );
-        $stmt->bind_param('ssss', $searchTerm, $searchTerm, $searchTerm, $searchTerm);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        while ($row = $result->fetch_assoc()) {
-            $matches[] = $row;
+    $q = mb_strtolower($query);
+    foreach ($parcels as $idx => $p) {
+        $pkg   = mb_strtolower((string)($p['package_no'] ?? ''));
+        $pCode = 'p' . $pkg;
+        $track = mb_strtolower((string)($p['tracking_no'] ?? ''));
+        $name  = mb_strtolower((string)($p['recipient_name'] ?? ''));
+
+        if (
+            str_contains($pkg, $q)
+            || str_contains($pCode, $q)
+            || str_contains($track, $q)
+            || str_contains($name, $q)
+        ) {
+            $rawPkg = trim((string)($p['package_no'] ?? ''));
+            $p['display_code'] = $rawPkg === ''
+                ? 'P' . ($idx + 1)
+                : (str_starts_with(strtoupper($rawPkg), 'P') ? strtoupper($rawPkg) : 'P' . $rawPkg);
+            $p['item_id'] = $p['id'] ?? $idx;
+            $matches[] = $p;
         }
-        $stmt->close();
-    } catch (mysqli_sql_exception $e) {
-        error_log('Parcel collection search failed: ' . $e->getMessage());
-        $errorMsg = 'Unable to search parcel records right now.';
     }
 }
 
 $pageTitle   = 'ParcelGO - Parcel Collection';
 $activePage  = 'collection';
-$homeHref    = '../index.html';
+$homeHref    = '../index.php';
 $assetPrefix = '../../';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle) ?></title>
-    <link rel="stylesheet" href="../../assets/css/style.css">
-    <link rel="stylesheet" href="../../assets/css/admin.css">
-    <link rel="stylesheet" href="../../assets/css/dashboard.css">
-
+    <?php require_once ROOT . '/views/shared/head.php';?>
 </head>
 
 <body>
@@ -141,49 +63,32 @@ $assetPrefix = '../../';
                         type="search"
                         id="collectionSearchInput"
                         name="q"
-                        value="<?= htmlspecialchars($query, ENT_QUOTES, 'UTF-8') ?>"
+                        value="<?= htmlspecialchars($query) ?>"
                         class="collection-search-input"
                         placeholder="Enter Tracking No. / Parcel No."
                         aria-label="Enter Tracking No. or Parcel No.">
                     <button type="submit" class="collection-search-btn">Search</button>
                 </form>
 
-                <?php if ($noticeMsg !== ''): ?>
-                    <p class="details-notice is-success"><?= htmlspecialchars($noticeMsg, ENT_QUOTES, 'UTF-8') ?></p>
-                <?php endif; ?>
-
                 <div id="searchResultsSection" class="search-results-wrap" <?= $searched ? '' : 'hidden' ?>>
                     <p class="search-results-label">Search Results</p>
                     <div id="searchResultsList" class="search-results-list">
-                        <?php if ($errorMsg !== ''): ?>
-                            <p class="search-empty-msg"><?= htmlspecialchars($errorMsg, ENT_QUOTES, 'UTF-8') ?></p>
-                        <?php elseif ($searched && $query === ''): ?>
+                        <?php if ($searched && $query === ''): ?>
                             <p class="search-empty-msg">Please enter a Tracking No. or Parcel No. to search.</p>
                         <?php elseif ($searched && empty($matches)): ?>
                             <p class="search-empty-msg">No matching parcel found.</p>
                         <?php elseif ($searched): ?>
                             <?php foreach ($matches as $m): ?>
                                 <?php $isCollected = strtoupper((string)($m['status'] ?? '')) === 'COLLECTED'; ?>
-                                <div class="search-result-row">
+                                <a href="details.php?id=<?= urlencode((string)$m['item_id']) ?>" class="search-result-row">
                                     <div class="result-main-group">
-                                        <a href="details.php?id=<?= urlencode((string)$m['item_id']) ?>" class="result-parcel-no">
-                                            <?= htmlspecialchars((string)$m['display_code'], ENT_QUOTES, 'UTF-8') ?>
-                                        </a>
-                                        <span class="result-tracking-no"><?= htmlspecialchars((string)($m['tracking_no'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></span>
+                                        <strong class="result-parcel-no"><?= htmlspecialchars((string)$m['display_code']) ?></strong>
+                                        <span class="result-tracking-no"><?= htmlspecialchars((string)($m['tracking_no'] ?? '-')) ?></span>
                                     </div>
-                                    <?php if ($isCollected): ?>
-                                        <span class="status-pill is-collected">COLLECTED</span>
-                                    <?php elseif ($isAdmin): ?>
-                                        <form method="POST" action="collection.php" class="collection-status-form">
-                                            <input type="hidden" name="parcel_no" value="<?= (int) $m['item_id'] ?>">
-                                            <input type="hidden" name="q" value="<?= htmlspecialchars($query, ENT_QUOTES, 'UTF-8') ?>">
-                                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-                                            <button type="submit" class="collection-search-btn">Collected</button>
-                                        </form>
-                                    <?php else: ?>
-                                        <span class="status-pill is-pending">NOT COLLECTED</span>
-                                    <?php endif; ?>
-                                </div>
+                                    <span class="status-pill <?= $isCollected ? 'is-collected' : 'is-pending' ?>">
+                                        <?= $isCollected ? 'COLLECTED' : 'NOT COLLECTED' ?>
+                                    </span>
+                                </a>
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </div>
@@ -203,7 +108,6 @@ $assetPrefix = '../../';
 
     <?php require __DIR__ . '/../../views/admin/footer.php'; ?>
 
-    <script src="../../assets/js/collection.js" defer></script>
 </body>
 
 </html>

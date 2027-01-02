@@ -123,15 +123,6 @@ body {
   transition: all 0.3s ease;
 }
 
-/* active Home pill in navbar */
-.nav-links a.active { 
-  background-color: #5b79d6;
-  color: #ffffff;
-  padding: 6px 18px;
-  border-radius: 999px;
-  font-weight: 600;
-}
-
 .nav-links a:hover {
   background: #ffffff;
   color: #4437cc;
@@ -692,63 +683,5 @@ body {
 
   .footer-map {
     max-width: 100%;
-  }
-}
-
-/* circular profile avatar button */
-.profile-icon-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(9,22,66,0.16);
-}
-
-/* second divider between input and search button */
-.search-divider {
-  width: 1.5px;
-  height: 38px;
-  background-color: #cbd5e1;
-  margin-right: 10px;
-  flex-shrink: 0;
-}
-
-.user-id-box-wrap {
-  margin-top: 44px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.user-id-card {
-  background-color: #ffffff;
-  color: #091642;
-  font-size: 1.5rem;
-  font-weight: 700;
-  padding: 18px 42px;
-  border-radius: 16px;
-  box-shadow: 0 10px 24px rgba(145, 130, 185, 0.16);
-  letter-spacing: 0.3em;
-}
-
-.user-id-caption {
-  font-size: 0.9rem;
-  color: #1e293b;
-}
-
-@media (max-width: 769px) {
-  .search-divider {
-    display: none;
-  }
-  .user-id-card {
-    width: 100%;
-    text-align: center;
-    font-size: 1.25rem;
-    padding: 14px 20px;
   }
 }

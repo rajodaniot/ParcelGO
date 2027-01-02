@@ -5,8 +5,7 @@ require_once __DIR__ . '/../../app/config/app.php';
 $page = $page ?? '';
 $A = BASE_URL . '/public/admin/';
 $home = $A . 'dashboard.php';   
-$logo = BASE_URL . '/image/logo.png';
-
+$logo = BASE_URL . '/assets/img/logo.png';   
 $settingsPages = [
     'profile'     => ['settings/profile.php',     'Profile'],
     'admin_roles' => ['settings/admin_roles.php', 'Admin &amp; Roles'],

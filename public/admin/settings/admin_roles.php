@@ -1,7 +1,7 @@
 <?php require_once __DIR__ . '/../../../app/config/app.php';
 $page = 'admin_roles';
 $title = 'Admin-Roles';
-$css = ['admin.css'];
+$css = ['admin.css', 'profile.css'];
 ?>
 
 <!DOCTYPE html>
@@ -20,6 +20,7 @@ $css = ['admin.css'];
       <a class="sb active" href="admin_roles.php">Admin &amp; Role</a>
       <a class="sb" href="audit_log.php">Audit Log</a>
       <a class="sb" href="general.php">General Settings</a>
+      <a class="sb sb-logout" href="../../logout.php" ><strong>Logout</strong></a>
   </aside>
   <main class="content">
     <h1 class="title">ADMIN &amp; ROLE</h1>
