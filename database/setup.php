@@ -47,6 +47,8 @@ $tables = [
         `status` VARCHAR(20) NOT NULL,
         `location_id` INT UNSIGNED DEFAULT NULL,
         `user_id` INT UNSIGNED DEFAULT NULL,
+        `collector_id` VARCHAR(20) DEFAULT NULL,
+        `collected_at` DATETIME DEFAULT NULL,
         PRIMARY KEY (`parcel_no`),
         UNIQUE (`tracking_no`),
         CONSTRAINT `fk_parcel_location` FOREIGN KEY (`location_id`) REFERENCES `storage_location`(`location_id`) ON UPDATE CASCADE ON DELETE SET NULL,
