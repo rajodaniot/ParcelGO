@@ -122,8 +122,22 @@ if ($trackingNo !== '') {
             <p class="reminder-text">Reminder your parcel will appear once it is registered into the system.</p>
 
             <div class="user-id-box-wrap">
-                <p class="user-id-caption">Show your ID at the counter</p>
-                <div class="user-id-card">USER ID: <?= htmlspecialchars((string)($userId ?? 'N/A'), ENT_QUOTES, 'UTF-8') ?></div>
+                <div class="user-id-card">
+                    <span class="user-id-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="5" width="18" height="14" rx="3" />
+                            <circle cx="9" cy="11" r="2" />
+                            <path d="M6.5 16a3 3 0 0 1 5 0M14 10h4m-4 4h4" />
+                        </svg>
+                    </span>
+                    <span class="user-id-copy">
+                        <span class="user-id-caption">Your user ID</span>
+                        <span class="user-id-instruction">Show it at the counter</span>
+                    </span>
+                    <output class="user-id-value" aria-label="User ID">
+                        <?= htmlspecialchars((string)($userId ?? 'N/A'), ENT_QUOTES, 'UTF-8') ?>
+                    </output>
+                </div>
             </div>
             <div id="result-card" class="result-card" aria-live="polite" hidden>
                 <h2 id="result-title" class="result-title"></h2>
