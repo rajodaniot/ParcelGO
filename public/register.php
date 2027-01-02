@@ -1,28 +1,8 @@
 <?php
 
 session_start();
-
-$usersFile = __DIR__ . '/../storage/users.json';
-
-function load_users(string $path): array {
-    if (!file_exists($path)) {
-        return [];
-    }
-    $decoded = json_decode((string)file_get_contents($path), true);
-    return is_array($decoded) ? $decoded : [];
-}
-
-function save_users(string $path, array $users): void {
-    $dir = dirname($path);
-    if (!is_dir($dir)) {
-        mkdir($dir, 0777, true);
-    }
-    file_put_contents(
-        $path,
-        json_encode($users, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
-        LOCK_EX
-    );
-}
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+require_once __DIR__ . '/../app/config/db.php';
 
 $errorMsg = '';
 $old = [
@@ -47,42 +27,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
     $adminKey         = (string)($_POST['admin_key'] ?? '');
 
     // Tukar nilai ini mengikut konfigurasi projek kamu jika perlu
-    $expectedAdminKey = 'PARCELGO_ADMIN_2026';
+    $expectedAdminKey = 'ADMIN_PARCELGO_2027';
 
-    if ($old['username'] === '' || $password === '' || $old['fullname'] === '' || $old['phone'] === '' || $old['email'] === '' || $old['gender'] === '') {
+    if ($old['username'] === '' || $password === '' || $old['fullname'] === '' || $old['matric_no'] === '' || $old['phone'] === '' || $old['email'] === '' || $old['gender'] === '') {
         $errorMsg = 'Please fill in all required fields.';
     } elseif ($old['role'] === 'admin' && !hash_equals($expectedAdminKey, $adminKey)) {
         $errorMsg = 'Invalid Admin Key for Hub Admin registration.';
     } else {
-        $users = load_users($usersFile);
-        $exists = false;
-        foreach ($users as $u) {
-            if (strcasecmp((string)($u['username'] ?? ''), $old['username']) === 0) {
-                $exists = true;
-                break;
-            }
-        }
+        $role = in_array($old['role'], ['student', 'staff', 'admin'], true) ? $old['role'] : 'student';
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-        if ($exists) {
-            $errorMsg = 'Username is already taken. Please choose another.';
-        } else {
-            $users[] = [
-                'id'         => count($users) + 1,
-                'username'   => $old['username'],
-                'password'   => password_hash($password, PASSWORD_DEFAULT),
-                'fullname'   => $old['fullname'],
-                'matric_no'  => $old['matric_no'],
-                'phone'      => $old['phone'],
-                'email'      => $old['email'],
-                'gender'     => $old['gender'],
-                'role'       => in_array($old['role'], ['student', 'staff', 'admin'], true) ? $old['role'] : 'student',
-                'created_at' => date('Y-m-d H:i:s'),
-            ];
-            save_users($usersFile, $users);
-
+        try {
+            $stmt = mysqli_prepare(
+                $conn,
+                'INSERT INTO `user`
+                    (username, password, fullname, matric_staff_id, phone_no, email, gender, role)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+            );
+            mysqli_stmt_bind_param(
+                $stmt,
+                'ssssssss',
+                $old['username'],
+                $hashedPassword,
+                $old['fullname'],
+                $old['matric_no'],
+                $old['phone'],
+                $old['email'],
+                $old['gender'],
+                $role
+            );
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
             $_SESSION['flash_success'] = 'Account created! Please sign in.';
             header('Location: signin.php');
             exit;
+        } catch (mysqli_sql_exception $e) {
+            if ((int)$e->getCode() === 1062) {
+                $errorMsg = 'Username, matric number, or email is already registered.';
+            } else {
+                error_log('User registration database insert failed: ' . $e->getMessage());
+                $errorMsg = 'Unable to create your account right now. Please try again later.';
+            }
         }
     }
 }
@@ -146,7 +131,7 @@ $copyrightYear = date('Y');
                 <div class="form-row">
                     <div class="form-group">
                         <label for="matric_no">&#128179; Matric Number:</label>
-                        <input type="text" id="matric_no" name="matric_no" class="form-control" value="<?= htmlspecialchars($old['matric_no']) ?>">
+                        <input type="text" id="matric_no" name="matric_no" class="form-control" value="<?= htmlspecialchars($old['matric_no']) ?>" required>
                     </div>
                     <div class="form-group">
                         <label for="phone">&#128222; Phone Number:</label>

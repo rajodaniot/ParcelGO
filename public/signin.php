@@ -1,7 +1,7 @@
 <?php
 session_start();
-
-$usersFile = __DIR__ . '/../storage/users.json';
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+require_once __DIR__ . '/../app/config/db.php';
 $errorMsg = '';
 $successMsg = '';
 
@@ -14,40 +14,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     $username = trim((string)($_POST['username'] ?? ''));
     $password = (string)($_POST['password'] ?? '');
 
-    $users = [];
-    if (file_exists($usersFile)) {
-        $decoded = json_decode((string)file_get_contents($usersFile), true);
-        if (is_array($decoded)) {
-            $users = $decoded;
+    try {
+        $stmt = mysqli_prepare(
+            $conn,
+            'SELECT user_id, username, password, fullname, role
+             FROM `user`
+             WHERE username = ?
+             LIMIT 1'
+        );
+        mysqli_stmt_bind_param($stmt, 's', $username);
+        mysqli_stmt_execute($stmt);
+        $matchedUser = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt)) ?: null;
+        mysqli_stmt_close($stmt);
+
+        if ($matchedUser && password_verify($password, (string)$matchedUser['password'])) {
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = (int)$matchedUser['user_id'];
+            $_SESSION['user'] = (string)$matchedUser['username'];
+            $_SESSION['role'] = (string)$matchedUser['role'];
+            $_SESSION['fullname'] = (string)$matchedUser['fullname'];
+
+            if ($matchedUser['role'] === 'admin') {
+                header('Location: admin/list.php');
+            } else {
+                header('Location: user/homepageUser.php');
+            }
+            exit;
         }
+
+        $errorMsg = 'Invalid username or password.';
+    } catch (mysqli_sql_exception $e) {
+        error_log('Sign-in database query failed: ' . $e->getMessage());
+        $errorMsg = 'Unable to sign in right now. Please try again later.';
     }
-
-    $matchedUser = null;
-    foreach ($users as $u) {
-        if (strcasecmp((string)($u['username'] ?? ''), $username) === 0) {
-            $matchedUser = $u;
-            break;
-        }
-    }
-
-    if ($matchedUser && password_verify($password, (string)($matchedUser['password'] ?? ''))) {
-        session_regenerate_id(true);
-        $_SESSION['user'] = [
-            'id'       => $matchedUser['id'] ?? null,
-            'username' => $matchedUser['username'] ?? $username,
-            'fullname' => $matchedUser['fullname'] ?? $username,
-            'role'     => $matchedUser['role'] ?? 'student',
-        ];
-
-        if (($matchedUser['role'] ?? '') === 'admin') {
-            header('Location: admin/list.php');
-        } else {
-            header('Location: index.php');
-        }
-        exit;
-    }
-
-    $errorMsg = 'Invalid username or password.';
 }
 
 $copyrightYear = date('Y');
