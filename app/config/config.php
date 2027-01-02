@@ -1,15 +1,7 @@
 <?php
-$host = "127.0.0.1";
-$port = 3307;
-$db   = "parcelgo";
-$user = "admin";
-$pass = "parcelgo123";
+define('DB_HOST', 'localhost');
 
-$conn = new mysqli($host, $user, $pass, $db, $port);
+define('DB_NAME', 'parcelgo_db');
 
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-$conn->set_charset("utf8mb4");
-?>
+define('DB_USER', 'admin');
+define('DB_PASS', 'parcelgo123'); 

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../app/config/app.php';
 // Shared <head> content. The page sets first:  $title = 'User List';  $css = ['admin.css'];
 ?>
     <meta charset="UTF-8">

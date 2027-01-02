@@ -1,4 +1,5 @@
-<?php require_once __DIR__ . '/../../app/config/app.php';
+<?php 
+require_once __DIR__ . '/../../app/config/app.php';
 $page = 'dashboard';
 $title = 'Dashboard';
 $css = ['admin.css', 'dashboard.css'];
@@ -7,12 +8,12 @@ $css = ['admin.css', 'dashboard.css'];
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <?php require_once ROOT . '/views/shared/head.php';?>
+   <?php require_once __DIR__ . '/../../views/shared/head.php'; ?> <!--tukar -->
 </head>
 
 <body>
 
-<?php require_once ROOT . '/views/admin/header.php';?>
+<?php require_once __DIR__ . '/../../views/admin/header.php'; ?><!--tukar -->
 
 <main class="page dashboard">
   <h1 class="dash-title">DASHBOARD</h1>
@@ -87,7 +88,7 @@ $css = ['admin.css', 'dashboard.css'];
   </a>
 </main>
 
-<?php require_once ROOT . '/views/admin/footer.php';?>
+<?php require_once __DIR__ . '/../../views/admin/footer.php'; ?> <!-- tukar -->
 
 </body>
 </html>

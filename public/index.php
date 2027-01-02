@@ -58,7 +58,7 @@ $copyrightYear = date('Y');
 
     <main class="hero-section">
         <div class="top-right-auth">
-            <a href="signin.html" class="sign-in-top">Sign In</a>
+            <a href="signin.php" class="sign-in-top">Sign In</a>
         </div>
 
         <section id="track-section" class="hero-content">
@@ -98,7 +98,7 @@ $copyrightYear = date('Y');
 
             <p class="reminder-text">Reminder your parcel will appear once it is registered into the system.</p>
 
-            <a href="signin.html" class="cta-signin-box">
+            <a href="signin.php" class="cta-signin-box">
                 <span class="cta-text">Sign in into your account</span>
                 <span class="cta-arrow">&rarr;</span>
             </a>
