@@ -1,0 +1,282 @@
+/* Dashboard page only. Load it after admin.css and before dark.css */
+
+/* Current menu item as a blue pill on computers (like the design) */
+@media (min-width:769px) {
+  .nav-links a.here { background:#6b8ef0; color:#fff; }
+}
+
+/* ===== Layout =====
+   Row 1: pie | bar | collected + report
+   Row 2: four count cards | register button */
+main.page.dashboard {
+  width:100%; 
+  max-width:1400px; 
+  margin:0 auto;
+  padding: 25px 32px 110px;                
+  display:grid; 
+  gap:20px; 
+  align-items:stretch;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);
+  grid-template-areas:
+    "title  title  title"
+    "pie    bar    side"
+    "counts counts register";
+}
+.dash-title { 
+  grid-area:title; 
+  margin:0; 
+}
+.pie-card   { 
+  grid-area:pie; 
+}
+.bar-card   { 
+  grid-area:bar; 
+}
+.side-cards { 
+  grid-area:side; 
+  display:flex; 
+  flex-direction:column; 
+  gap:20px; 
+}
+.counts     { 
+  grid-area:counts; 
+  display:grid; 
+  grid-template-columns:repeat(4,minmax(0,1fr)); 
+  gap:16px; 
+}
+.register-tile { grid-area:register; }
+
+.dashboard .card { 
+  padding:20px; 
+  border-radius:18px; 
+  color:inherit; 
+}
+.dashboard h3 { font-size:14px; 
+  font-weight:800; 
+  letter-spacing:.2px; 
+  margin-bottom:10px; 
+}
+
+/* ===== Charts ===== */
+.chart-card { 
+  display:flex; 
+  flex-direction:column; 
+  min-height:330px; 
+}
+.chart-card h3 { 
+  margin-bottom:6px; 
+}
+
+.bar-chart { 
+  width:100%; 
+  height:auto; 
+  display:block; 
+  margin:auto 0; 
+}
+.bar-chart .axis { 
+  stroke:currentColor; 
+  stroke-width:1.5; 
+}
+.bar-chart .arrow { 
+  fill:currentColor; 
+}
+.bar-chart .tick { 
+  fill:currentColor; 
+  font-size:9px; 
+  font-family:inherit; 
+}
+
+.bar-chart .empty-text { 
+  fill:currentColor; 
+  opacity:.55; 
+  font-size:11px; 
+  font-family:inherit; 
+}
+
+.pie-wrap { 
+  position:relative; 
+  flex:1; display:grid; 
+  place-items:center; 
+  padding:38px 8px 40px; 
+}
+
+.pie {
+  --student-end:calc(var(--admin) + var(--student));
+  width:min(250px,100%); 
+  aspect-ratio:1; 
+  border-radius:50%;
+  background:conic-gradient
+  (from 20deg, #ff5fb0 0 var(--admin), 
+  #3f5aa0 var(--admin) var(--student-end), 
+  #b48fe0 var(--student-end) 100%);
+}
+.pie.is-empty { 
+  background:#dde2f0; /* grey circle when there are no users yet */
+}   
+.pill { 
+  position:absolute; 
+  background:#dfe6fb; 
+  color:var(--navy); 
+  font-size:12px; 
+  padding:4px 12px; 
+  border-radius:999px; 
+  white-space:nowrap; 
+}
+
+.pill.staff   { 
+  top:8px;  
+  left:0; 
+}
+.pill.admin   { 
+  top:8px;  
+  right:0; 
+}
+.pill.student { 
+  bottom:4px; 
+  right:0; 
+}
+.user-count { 
+  position:absolute; 
+  bottom:4px; left:0; 
+  font-size:13px; 
+  font-weight:800; 
+  color:#2a4bd0; 
+}
+
+/* ===== Collected today ===== */
+.collected { text-align:center; }
+.collected h3 { 
+  font-size:13px; 
+  margin-bottom:4px; 
+}
+.collected .big { 
+  font-size:2.3rem; 
+  font-weight:700; 
+  line-height:1.2; 
+  margin:6px 0; 
+}
+.yesterday { 
+  font-size:.85rem; 
+  color:#2a4bd0; 
+}
+
+/* ===== Generate report ===== */
+.report { 
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between; 
+  gap:12px; 
+  padding:16px 20px; 
+}
+.report h3 { 
+  margin:0; 
+  font-size:13px; 
+  line-height:1.3; 
+  text-align:center; 
+}
+
+.report-btn {
+  display:inline-flex; 
+  align-items:center; 
+  gap:6px; border:0; 
+  cursor:pointer;
+  background:#6b7fb8; 
+  color:#fff; 
+  font:inherit; 
+  font-size:12px; 
+  font-weight:700;
+  padding:8px 16px; 
+  border-radius:999px; 
+  transition:transform .2s ease, background .2s ease;
+}
+.report-btn svg { width:15px; height:15px; }
+.report-btn:hover { 
+  background:#5a6ea8; 
+  transform:translateY(-1px); 
+}
+
+/* ===== Count cards ===== */
+.count-card { 
+  text-align:center; 
+  padding:16px 10px !important; 
+}
+.count-card h3 { 
+  font-size:12px; 
+  margin-bottom:6px; 
+}
+.count-num { 
+  font-size:1.9rem; 
+  font-weight:800; 
+  line-height:1.1; 
+}
+
+/* ===== Register Parcel tile ===== */
+.register-tile {
+  justify-self:end; 
+  align-self:end; 
+  width:150px;
+  display:flex; 
+  flex-direction:column; 
+  border-radius:16px; 
+  overflow:hidden; 
+  text-decoration:none;
+  box-shadow:0 6px 16px rgba(60,60,120,.25); 
+  transition:transform .2s ease;
+}
+.register-tile:hover { transform:translateY(-2px); }
+.register-tile-label { background:#6b7bb5; 
+  color:#fff; 
+  font-size:11px; 
+  font-weight:800; 
+  text-align:center; 
+  padding:9px 10px; 
+}
+.register-tile-plus  { 
+  background:#a3aed6; 
+  color:#fff; 
+  display:grid; 
+  place-items:center; 
+  height:64px; 
+}
+.register-tile-plus svg { width:34px; height:34px; }
+
+/* ===== Tablets ===== */
+@media (max-width:1000px) {
+  main.page.dashboard {
+    padding:40px 24px 100px;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:
+      "title  title"
+      "pie    bar"
+      "side   side"
+      "counts counts"
+      "register register";
+  }
+  .chart-card { min-height:0; }
+  .side-cards { flex-direction:row; }
+  .side-cards > * { flex:1; }
+  .register-tile { justify-self:end; }
+}
+
+/* ===== Phones ===== */
+@media (max-width:768px) {
+  main.page.dashboard {
+    padding:28px 16px 32px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"title" "counts" "side" "bar" "pie" "register";
+  }
+  .dash-title { font-size:22px; }
+  .counts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .side-cards { flex-direction:column; }
+  .register-tile { 
+    justify-self:stretch; 
+    width:auto; 
+  }
+}
+
+/* ===== Dark mode ===== */
+html.dark .pie.is-empty { background:var(--d-ctrl); }
+html.dark .pill { background:var(--d-ctrl); color:var(--d-text); }
+html.dark .user-count, html.dark .yesterday { color:var(--d-link); }
+html.dark .report-btn, html.dark .register-tile-label { background:var(--d-btn); }
+html.dark .register-tile-plus { background:var(--d-ctrl); }
