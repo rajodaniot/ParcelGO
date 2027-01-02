@@ -80,7 +80,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $record['package_no'] = 'P' . str_pad((string) $id, 4, '0', STR_PAD_LEFT);
             $submittedRecord = $record;
         } catch (mysqli_sql_exception $ex) {
-            $errorMsg = 'Could not save. Is this tracking number already registered?';
+            if ((int) $ex->getCode() === 1062) {
+                $errorMsg = 'Could not save. This tracking number is already registered.';
+            } else {
+                error_log('Parcel registration failed: ' . $ex->getMessage());
+                $errorMsg = 'Could not save the parcel because of a database error. Please try again later.';
+            }
         }
     }
 }
