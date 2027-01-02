@@ -173,7 +173,7 @@ $copyrightYear = date('Y');
             if (registerForm) {
                 registerForm.addEventListener("submit", function(e) {
                     e.preventDefault();
-                    window.location.href = "signin.html";
+                    window.location.href = "signin.php";
                 });
             }
         </script>
