@@ -1,0 +1,3 @@
+ALTER TABLE `parcel`
+    ADD COLUMN `collector_id` VARCHAR(20) DEFAULT NULL,
+    ADD COLUMN `collected_at` DATETIME DEFAULT NULL;

@@ -1,0 +1,4 @@
+ALTER TABLE `parcel`
+    ADD COLUMN `recipient_name` VARCHAR(100) NOT NULL DEFAULT '' AFTER `tracking_no`,
+    MODIFY COLUMN `user_id` INT UNSIGNED DEFAULT NULL;
+3
