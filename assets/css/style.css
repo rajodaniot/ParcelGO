@@ -179,6 +179,254 @@ body {
   text-align: center;
 }
 
+.hero-content--search-result .hero-title {
+  margin-bottom: 16px;
+}
+
+.hero-content--search-result .tracking-result-card {
+  margin: 12px auto 0;
+  padding: 26px 36px;
+}
+
+.hero-content--search-result .tracking-result-icon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  border-radius: 19px;
+}
+
+.hero-content--search-result .tracking-result-eyebrow {
+  margin-bottom: 6px;
+}
+
+.hero-content--search-result .tracking-result-message {
+  margin-top: 8px;
+}
+
+.hero-content--search-result .tracking-result-action {
+  min-height: 46px;
+  margin-top: 18px;
+}
+
+.hero-content--search-result .reminder-text {
+  margin-top: 12px;
+}
+
+.hero-content--search-result .cta-signin-box {
+  margin-top: 24px;
+  padding: 16px 30px;
+}
+
+.tracking-result-card {
+  --result-accent: #21865b;
+  --result-tint: #e7f7ee;
+  width: min(100%, 560px);
+  padding: 48px 44px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 24px 70px rgba(30, 41, 82, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: tracking-result-enter 420ms ease-out both;
+}
+
+.tracking-result-card--collected {
+  --result-accent: #3156a4;
+  --result-tint: #e9efff;
+}
+
+.tracking-result-card--missing,
+.tracking-result-card--error {
+  --result-accent: #a64c38;
+  --result-tint: #fff0e9;
+}
+
+.tracking-result-icon {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  border-radius: 23px;
+  color: var(--result-accent);
+  background: var(--result-tint);
+}
+
+.tracking-result-icon svg {
+  width: 34px;
+  height: 34px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tracking-result-eyebrow {
+  margin-bottom: 10px;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.tracking-result-title {
+  margin: 0;
+  color: #10244a;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.tracking-result-message {
+  max-width: 390px;
+  margin: 12px auto 0;
+  color: #475569;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.tracking-result-action {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 0 22px;
+  border-radius: 14px;
+  color: #ffffff;
+  background: #10244a;
+  box-shadow: 0 8px 18px rgba(16, 36, 74, 0.18);
+  font-size: 0.96rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.tracking-result-action:hover {
+  transform: translateY(-2px);
+  background: #1d3970;
+  box-shadow: 0 12px 24px rgba(16, 36, 74, 0.23);
+}
+
+.tracking-result-action:focus-visible {
+  outline: 3px solid #6ecdf1;
+  outline-offset: 4px;
+}
+
+.tracking-result-action svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms ease;
+}
+
+.tracking-result-action:hover svg {
+  transform: translateX(3px);
+}
+
+.user-id-box-wrap {
+  width: min(100%, 520px);
+  margin: 18px auto 0;
+  transform: translateY(22px);
+}
+
+.user-id-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 17px 19px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 14px 34px rgba(30, 41, 82, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-align: left;
+}
+
+.user-id-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 16px;
+  color: #3156a4;
+  background: linear-gradient(145deg, #dceaff, #efe4ff);
+}
+
+.user-id-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.user-id-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.user-id-caption {
+  color: #10244a;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.user-id-instruction {
+  color: #64748b;
+  font-size: 0.83rem;
+}
+
+.user-id-value {
+  min-width: 72px;
+  margin-left: auto;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  color: #ffffff;
+  background: #10244a;
+  box-shadow: 0 5px 12px rgba(16, 36, 74, 0.18);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@keyframes tracking-result-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracking-result-card,
+  .tracking-result-action,
+  .tracking-result-action svg {
+    animation: none;
+    transition: none;
+  }
+}
+
 .hero-title {
   font-family: 'Montserrat', sans-serif;
   font-size: 2.3rem;
@@ -606,6 +854,39 @@ body {
 }
 
 /* Responsive Adjustments for Smaller Screens */
+@media (max-width: 1100px) and (min-width: 769px) {
+  .navbar {
+    padding: 0 28px;
+  }
+
+  .postuah-logo {
+    gap: 10px;
+  }
+
+  .postuah-logo-img {
+    height: 56px;
+    max-width: 84px;
+  }
+
+  .brand-logo-name {
+    font-size: 2.2rem;
+  }
+
+  .brand-logo-tagline {
+    font-size: 0.68rem;
+  }
+
+  .nav-links {
+    gap: 14px;
+    margin-right: 0;
+  }
+
+  .nav-links a {
+    padding: 9px 14px;
+    font-size: 0.92rem;
+  }
+}
+
 @media (max-width: 768px) {
   .navbar {
     padding: 0 20px;
@@ -641,6 +922,62 @@ body {
   .hero-title {
     font-size: 1.15rem;
     letter-spacing: 0.16em;
+  }
+
+  .tracking-result-card {
+    padding: 38px 24px;
+    border-radius: 23px;
+  }
+
+  .hero-content--search-result .tracking-result-card {
+    padding: 24px 20px;
+  }
+
+  .tracking-result-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    border-radius: 20px;
+  }
+
+  .tracking-result-message {
+    font-size: 0.96rem;
+  }
+
+  .tracking-result-action {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .user-id-box-wrap {
+    margin-top: 16px;
+    transform: translateY(12px);
+  }
+
+  .user-id-card {
+    gap: 12px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .user-id-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .user-id-caption {
+    font-size: 0.87rem;
+  }
+
+  .user-id-instruction {
+    font-size: 0.76rem;
+  }
+
+  .user-id-value {
+    min-width: 60px;
+    padding: 8px 11px;
+    font-size: 1.05rem;
   }
 
   .search-bar {
