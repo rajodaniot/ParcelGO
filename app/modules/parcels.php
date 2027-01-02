@@ -74,6 +74,16 @@ function update_parcel(mysqli $conn, array $p): void {
         location_id($conn, $p['shelf_no'], $p['layer_no']), $p['recipient_name'],
         $p['collector_id'], $collected ? 1 : 0, date('Y-m-d H:i:s'), $p['id'],
     ]);
+    if ($collected) {
+        run_sql($conn, 'INSERT INTO collection (parcel_no, user_id, collection_date)
+            SELECT parcel_no,
+                (SELECT user_id FROM user WHERE matric_staff_id = parcel.collector_id),
+                collected_at
+            FROM parcel WHERE parcel_no = ?
+            ON DUPLICATE KEY UPDATE user_id = VALUES(user_id)', [$p['id']]);
+    } else {
+        run_sql($conn, 'DELETE FROM collection WHERE parcel_no = ?', [$p['id']]);
+    }
     sync_json($conn);
 }
 
