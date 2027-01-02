@@ -10,7 +10,6 @@ if (empty($_SESSION['user_id'])) {
 require_once __DIR__ . '/../../app/config/db.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-$userId = (int)$_SESSION['user_id'];
 $input = $_GET['tracking_no'] ?? '';
 $trackingNo = is_string($input)
     ? strtoupper(preg_replace('/\s+/', '', trim($input)))
@@ -29,15 +28,13 @@ $stmt = null;
 try {
     $stmt = mysqli_prepare(
         $conn,
-        "SELECT p.tracking_no, p.arrival_date, p.status,
-                COALESCE(pay.amount, 1.00) AS service_fee
+        "SELECT p.status
          FROM parcel p
-         LEFT JOIN payment pay ON pay.parcel_no = p.parcel_no
-         WHERE UPPER(p.tracking_no) = ? AND p.user_id = ?
+         WHERE UPPER(p.tracking_no) = ?
          LIMIT 1"
     );
 
-    mysqli_stmt_bind_param($stmt, 'si', $trackingNo, $userId);
+    mysqli_stmt_bind_param($stmt, 's', $trackingNo);
     mysqli_stmt_execute($stmt);
 
     $result = mysqli_stmt_get_result($stmt);
@@ -50,6 +47,26 @@ try {
 
     error_log('Parcel tracking lookup failed: ' . $e->getMessage());
     $lookupError = 'Unable to search for the parcel right now.';
+}
+
+if ($lookupError !== '') {
+    $resultState = 'error';
+    $resultTitle = 'Search unavailable';
+    $resultMessage = $lookupError;
+} elseif ($parcel !== null) {
+    if (strcasecmp(trim((string)$parcel['status']), 'Collected') === 0) {
+        $resultState = 'collected';
+        $resultTitle = 'Parcel collected';
+        $resultMessage = 'This parcel has already been collected.';
+    } else {
+        $resultState = 'ready';
+        $resultTitle = 'Parcel found!';
+        $resultMessage = 'This parcel is ready for pickup.';
+    }
+} else {
+    $resultState = 'missing';
+    $resultTitle = 'Parcel not found';
+    $resultMessage = 'Check the tracking number and try again.';
 }
 ?>
 
@@ -74,45 +91,30 @@ try {
             </a>
         </div>
         <div class="hero-content">
-            <section class="result-card">
-                <?php if ($parcel): ?>
-                    <h1 class="result-title">Parcel found!</h1>
-                    <div class="table-wrap">
-                        <?php if ($lookupError !== ''): ?>
-    <h1 class="result-title">Search unavailable</h1>
-    <p><?= htmlspecialchars($lookupError, ENT_QUOTES, 'UTF-8') ?></p>
-<?php elseif ($parcel): ?>
-    <h1 class="result-title">Parcel found!</h1>
-    <div class="table-wrap">
-        <table class="result-table">
-            <thead>
-                <tr>
-                    <th>Tracking Number</th>
-                    <th>Date Arrival</th>
-                    <th>Status</th>
-                    <th>Service Fee (RM)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><?= htmlspecialchars($parcel['tracking_no'], ENT_QUOTES, 'UTF-8') ?></td>
-                    <td><?= htmlspecialchars($parcel['arrival_date'], ENT_QUOTES, 'UTF-8') ?></td>
-                    <td><?= htmlspecialchars($parcel['status'], ENT_QUOTES, 'UTF-8') ?></td>
-                    <td><?= number_format((float)$parcel['service_fee'], 2) ?></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-<?php else: ?>
-    <h1 class="result-title">Parcel not found</h1>
-    <p><?= htmlspecialchars($trackingNo, ENT_QUOTES, 'UTF-8') ?> is not registered for your account.</p>
-<?php endif; ?>
-                    </div>
-                <?php else: ?>
-                    <h1 class="result-title">Parcel not found</h1>
-                    <p><?= htmlspecialchars($trackingNo) ?> is not registered yet. Check the number and try again.</p>
-                <?php endif; ?>
-                <p style="margin-top: 20px;"><a href="tracking.php">Track another parcel</a></p>
+            <section
+                class="tracking-result-card tracking-result-card--<?= htmlspecialchars($resultState, ENT_QUOTES, 'UTF-8') ?>"
+                aria-live="polite">
+                <div class="tracking-result-icon" aria-hidden="true">
+                    <?php if ($resultState === 'ready' || $resultState === 'collected'): ?>
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="m5 12.5 4.5 4.5L19 7" />
+                        </svg>
+                    <?php else: ?>
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m16 16 4 4M11 8v4m0 3h.01" />
+                        </svg>
+                    <?php endif; ?>
+                </div>
+                <p class="tracking-result-eyebrow">TRACKING RESULT</p>
+                <h1 class="tracking-result-title"><?= htmlspecialchars($resultTitle, ENT_QUOTES, 'UTF-8') ?></h1>
+                <p class="tracking-result-message"><?= htmlspecialchars($resultMessage, ENT_QUOTES, 'UTF-8') ?></p>
+                <a class="tracking-result-action" href="tracking.php">
+                    <span>Track another parcel</span>
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4 10h12m-5-5 5 5-5 5" />
+                    </svg>
+                </a>
             </section>
         </div>
         <div id="chat-bubble" class="chat-bubble" hidden>
